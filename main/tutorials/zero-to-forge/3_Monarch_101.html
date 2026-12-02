@@ -818,7 +818,7 @@ document.write(`
 <h3>Single Host ProcMesh<a class="headerlink" href="#single-host-procmesh" title="Link to this heading">#</a></h3>
 <p><strong>Key insight</strong>: ProcMesh creates one process per GPU, automatically handling the process-to-hardware mapping.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># This simple call:</span>
-<span class="n">procs</span> <span class="o">=</span> <span class="n">this_host</span><span class="p">()</span><span class="o">.</span><span class="n">spawn_procs</span><span class="p">(</span><span class="n">per_host</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;gpus&quot;</span><span class="p">:</span> <span class="mi">8</span><span class="p">})</span>
+<span class="n">procs</span> <span class="o">=</span> <span class="n">this_host</span><span class="p">()</span><span class="o">.</span><span class="n">spawn_procs</span><span class="p">(</span><span class="n">per_host</span><span class="o">=</span><span class="p">{</span><span class="s2">"gpus"</span><span class="p">:</span> <span class="mi">8</span><span class="p">})</span>
 
 <span class="c1"># Creates:</span>
 <span class="c1"># Process 0 → GPU 0</span>
@@ -838,8 +838,8 @@ document.write(`
 <p><strong>Key insight</strong>: ProcMesh seamlessly scales across multiple hosts with continuous process numbering.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Same simple API works across hosts:</span>
 <span class="n">cluster_procs</span> <span class="o">=</span> <span class="n">spawn_cluster_procs</span><span class="p">(</span>
-    <span class="n">hosts</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;host1&quot;</span><span class="p">,</span> <span class="s2">&quot;host2&quot;</span><span class="p">,</span> <span class="s2">&quot;host3&quot;</span><span class="p">],</span>
-    <span class="n">per_host</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;gpus&quot;</span><span class="p">:</span> <span class="mi">4</span><span class="p">}</span>
+    <span class="n">hosts</span><span class="o">=</span><span class="p">[</span><span class="s2">"host1"</span><span class="p">,</span> <span class="s2">"host2"</span><span class="p">,</span> <span class="s2">"host3"</span><span class="p">],</span>
+    <span class="n">per_host</span><span class="o">=</span><span class="p">{</span><span class="s2">"gpus"</span><span class="p">:</span> <span class="mi">4</span><span class="p">}</span>
 <span class="p">)</span>
 
 <span class="c1"># Automatically creates:</span>
@@ -847,8 +847,8 @@ document.write(`
 <span class="c1"># Host 2: Processes 4-7  → GPUs 0-3</span>
 <span class="c1"># Host 3: Processes 8-11 → GPUs 0-3</span>
 
-<span class="c1"># Your code stays the same whether it&#39;s 1 host or 100 hosts</span>
-<span class="n">actors</span> <span class="o">=</span> <span class="n">cluster_procs</span><span class="o">.</span><span class="n">spawn</span><span class="p">(</span><span class="s2">&quot;my_actor&quot;</span><span class="p">,</span> <span class="n">MyActor</span><span class="p">)</span>
+<span class="c1"># Your code stays the same whether it's 1 host or 100 hosts</span>
+<span class="n">actors</span> <span class="o">=</span> <span class="n">cluster_procs</span><span class="o">.</span><span class="n">spawn</span><span class="p">(</span><span class="s2">"my_actor"</span><span class="p">,</span> <span class="n">MyActor</span><span class="p">)</span>
 </pre></div>
 </div>
 <p><strong>The power</strong>: Scale from single host to cluster without changing your actor code - ProcMesh handles all the complexity.</p>
@@ -873,16 +873,16 @@ document.write(`
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">value</span>
 
 <span class="c1"># STEP 2: Single actor in local process</span>
-<span class="n">counter</span><span class="p">:</span> <span class="n">Counter</span> <span class="o">=</span> <span class="n">this_proc</span><span class="p">()</span><span class="o">.</span><span class="n">spawn</span><span class="p">(</span><span class="s2">&quot;counter&quot;</span><span class="p">,</span> <span class="n">Counter</span><span class="p">,</span> <span class="n">initial_value</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">counter</span><span class="p">:</span> <span class="n">Counter</span> <span class="o">=</span> <span class="n">this_proc</span><span class="p">()</span><span class="o">.</span><span class="n">spawn</span><span class="p">(</span><span class="s2">"counter"</span><span class="p">,</span> <span class="n">Counter</span><span class="p">,</span> <span class="n">initial_value</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
 
 <span class="c1"># STEP 3: Send messages</span>
 <span class="n">fut</span><span class="p">:</span> <span class="n">Future</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="n">counter</span><span class="o">.</span><span class="n">get_value</span><span class="o">.</span><span class="n">call_one</span><span class="p">()</span>
 <span class="n">value</span> <span class="o">=</span> <span class="k">await</span> <span class="n">fut</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Counter value: </span><span class="si">{</span><span class="n">value</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>  <span class="c1"># 0</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Counter value: </span><span class="si">{</span><span class="n">value</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>  <span class="c1"># 0</span>
 
 <span class="c1"># STEP 4: Multiple actors across processes</span>
-<span class="n">procs</span><span class="p">:</span> <span class="n">ProcMesh</span> <span class="o">=</span> <span class="n">this_host</span><span class="p">()</span><span class="o">.</span><span class="n">spawn_procs</span><span class="p">(</span><span class="n">per_host</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;gpus&quot;</span><span class="p">:</span> <span class="mi">8</span><span class="p">})</span>
-<span class="n">counters</span><span class="p">:</span> <span class="n">Counter</span> <span class="o">=</span> <span class="n">procs</span><span class="o">.</span><span class="n">spawn</span><span class="p">(</span><span class="s2">&quot;counters&quot;</span><span class="p">,</span> <span class="n">Counter</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+<span class="n">procs</span><span class="p">:</span> <span class="n">ProcMesh</span> <span class="o">=</span> <span class="n">this_host</span><span class="p">()</span><span class="o">.</span><span class="n">spawn_procs</span><span class="p">(</span><span class="n">per_host</span><span class="o">=</span><span class="p">{</span><span class="s2">"gpus"</span><span class="p">:</span> <span class="mi">8</span><span class="p">})</span>
+<span class="n">counters</span><span class="p">:</span> <span class="n">Counter</span> <span class="o">=</span> <span class="n">procs</span><span class="o">.</span><span class="n">spawn</span><span class="p">(</span><span class="s2">"counters"</span><span class="p">,</span> <span class="n">Counter</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
 
 <span class="c1"># STEP 5: Broadcast to all actors</span>
 <span class="k">await</span> <span class="n">counters</span><span class="o">.</span><span class="n">increment</span><span class="o">.</span><span class="n">call</span><span class="p">()</span>
@@ -890,15 +890,15 @@ document.write(`
 <span class="c1"># STEP 6: Different message patterns</span>
 <span class="c1"># call_one() - single actor</span>
 <span class="n">value</span> <span class="o">=</span> <span class="k">await</span> <span class="n">counters</span><span class="o">.</span><span class="n">get_value</span><span class="o">.</span><span class="n">call_one</span><span class="p">()</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;One counter: </span><span class="si">{</span><span class="n">value</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>  <span class="c1"># Output: One counter: 1</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"One counter: </span><span class="si">{</span><span class="n">value</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>  <span class="c1"># Output: One counter: 1</span>
 
 <span class="c1"># choose() - random single actor (actors only, not services)</span>
 <span class="n">value</span> <span class="o">=</span> <span class="k">await</span> <span class="n">counters</span><span class="o">.</span><span class="n">get_value</span><span class="o">.</span><span class="n">choose</span><span class="p">()</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Random counter: </span><span class="si">{</span><span class="n">value</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>  <span class="c1"># Output: Random counter: 1</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Random counter: </span><span class="si">{</span><span class="n">value</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>  <span class="c1"># Output: Random counter: 1</span>
 
 <span class="c1"># call() - all actors, collect results</span>
 <span class="n">values</span> <span class="o">=</span> <span class="k">await</span> <span class="n">counters</span><span class="o">.</span><span class="n">get_value</span><span class="o">.</span><span class="n">call</span><span class="p">()</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;All counters: </span><span class="si">{</span><span class="n">values</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>  <span class="c1"># Output: All counters: [1, 1, 1, 1, 1, 1, 1, 1]</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"All counters: </span><span class="si">{</span><span class="n">values</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>  <span class="c1"># Output: All counters: [1, 1, 1, 1, 1, 1, 1, 1]</span>
 
 <span class="c1"># broadcast() - fire and forget</span>
 <span class="k">await</span> <span class="n">counters</span><span class="o">.</span><span class="n">increment</span><span class="o">.</span><span class="n">broadcast</span><span class="p">()</span>  <span class="c1"># No return value - just sends to all actors</span>
@@ -922,8 +922,8 @@ document.write(`
 <li><p><strong>Message routing</strong>: You can send messages to one actor or all actors using different methods</p></li>
 </ul>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Simple example:</span>
-<span class="n">procs</span> <span class="o">=</span> <span class="n">spawn_procs</span><span class="p">(</span><span class="n">per_host</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;gpus&quot;</span><span class="p">:</span> <span class="mi">4</span><span class="p">})</span>  <span class="c1"># 4 processes</span>
-<span class="n">policy_actors</span> <span class="o">=</span> <span class="n">procs</span><span class="o">.</span><span class="n">spawn</span><span class="p">(</span><span class="s2">&quot;policy&quot;</span><span class="p">,</span> <span class="n">Policy</span><span class="p">,</span> <span class="n">model</span><span class="o">=</span><span class="s2">&quot;Qwen/Qwen3-7B&quot;</span><span class="p">)</span>
+<span class="n">procs</span> <span class="o">=</span> <span class="n">spawn_procs</span><span class="p">(</span><span class="n">per_host</span><span class="o">=</span><span class="p">{</span><span class="s2">"gpus"</span><span class="p">:</span> <span class="mi">4</span><span class="p">})</span>  <span class="c1"># 4 processes</span>
+<span class="n">policy_actors</span> <span class="o">=</span> <span class="n">procs</span><span class="o">.</span><span class="n">spawn</span><span class="p">(</span><span class="s2">"policy"</span><span class="p">,</span> <span class="n">Policy</span><span class="p">,</span> <span class="n">model</span><span class="o">=</span><span class="s2">"Qwen/Qwen3-7B"</span><span class="p">)</span>
 
 <span class="c1"># Now you have 4 Policy Actor instances, one per GPU</span>
 <span class="c1"># All initialized with the same model parameter</span>

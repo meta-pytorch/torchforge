@@ -821,45 +821,45 @@ conda<span class="w"> </span>activate<span class="w"> </span>forge
 <p>After installation, verify that all components are working correctly:</p>
 <ol class="arabic">
 <li><p><strong>Check GPU Availability</strong></p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">&quot;import torch; print(f&#39;GPUs available: {torch.cuda.device_count()}&#39;)&quot;</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import torch; print(f'GPUs available: {torch.cuda.device_count()}')"</span>
 </pre></div>
 </div>
 <p>Expected output: <code class="docutils literal notranslate"><span class="pre">GPUs</span> <span class="pre">available:</span> <span class="pre">2</span></code> (or more)</p>
 </li>
 <li><p><strong>Check CUDA Version</strong></p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">&quot;import torch; print(f&#39;CUDA version: {torch.version.cuda}&#39;)&quot;</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import torch; print(f'CUDA version: {torch.version.cuda}')"</span>
 </pre></div>
 </div>
 <p>Expected output: <code class="docutils literal notranslate"><span class="pre">CUDA</span> <span class="pre">version:</span> <span class="pre">12.8</span></code></p>
 </li>
 <li><p><strong>Check All Dependencies</strong></p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Check core components</span>
-python<span class="w"> </span>-c<span class="w"> </span><span class="s2">&quot;import torch, forge, monarch, vllm; print(&#39;All imports successful&#39;)&quot;</span>
+python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import torch, forge, monarch, vllm; print('All imports successful')"</span>
 
 <span class="c1"># Check specific versions</span>
-python<span class="w"> </span>-c<span class="w"> </span><span class="s2">&quot;</span>
+python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"</span>
 <span class="s2">import torch</span>
 <span class="s2">import forge</span>
 <span class="s2">import vllm</span>
 
-<span class="s2">print(f&#39;PyTorch: {torch.__version__}&#39;)</span>
-<span class="s2">print(f&#39;TorchForge: {forge.__version__}&#39;)</span>
-<span class="s2">print(f&#39;vLLM: {vllm.__version__}&#39;)</span>
-<span class="s2">print(f&#39;CUDA: {torch.version.cuda}&#39;)</span>
-<span class="s2">print(f&#39;GPUs: {torch.cuda.device_count()}&#39;)</span>
-<span class="s2">&quot;</span>
+<span class="s2">print(f'PyTorch: {torch.__version__}')</span>
+<span class="s2">print(f'TorchForge: {forge.__version__}')</span>
+<span class="s2">print(f'vLLM: {vllm.__version__}')</span>
+<span class="s2">print(f'CUDA: {torch.version.cuda}')</span>
+<span class="s2">print(f'GPUs: {torch.cuda.device_count()}')</span>
+<span class="s2">"</span>
 </pre></div>
 </div>
 </li>
 <li><p><strong>Verify Monarch</strong></p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">&quot;</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"</span>
 <span class="s2">from monarch.actor import Actor, this_host</span>
 
 <span class="s2"># Test basic Monarch functionality</span>
-<span class="s2">procs = this_host().spawn_procs({&#39;gpus&#39;: 1})</span>
+<span class="s2">procs = this_host().spawn_procs({'gpus': 1})</span>
 <span class="s2">procs.initialized.get()</span>
-<span class="s2">print(&#39;Monarch: Process spawning works&#39;)</span>
-<span class="s2">&quot;</span>
+<span class="s2">print('Monarch: Process spawning works')</span>
+<span class="s2">"</span>
 </pre></div>
 </div>
 </li>
@@ -877,7 +877,7 @@ git<span class="w"> </span>clone<span class="w"> </span>https://github.com/meta-
 ./scripts/install.sh
 
 <span class="c1"># Download a model</span>
-hf<span class="w"> </span>download<span class="w"> </span>meta-llama/Meta-Llama-3.1-8B-Instruct<span class="w"> </span>--local-dir<span class="w"> </span>/tmp/Meta-Llama-3.1-8B-Instruct<span class="w"> </span>--exclude<span class="w"> </span><span class="s2">&quot;original/consolidated.00.pth&quot;</span>
+hf<span class="w"> </span>download<span class="w"> </span>meta-llama/Meta-Llama-3.1-8B-Instruct<span class="w"> </span>--local-dir<span class="w"> </span>/tmp/Meta-Llama-3.1-8B-Instruct<span class="w"> </span>--exclude<span class="w"> </span><span class="s2">"original/consolidated.00.pth"</span>
 
 <span class="c1"># Run SFT training (requires 2+ GPUs)</span>
 uv<span class="w"> </span>run<span class="w"> </span>forge<span class="w"> </span>run<span class="w"> </span>--nproc_per_node<span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="se">\</span>
@@ -983,13 +983,13 @@ python<span class="w"> </span>-m<span class="w"> </span>apps.grpo.main<span clas
 </li>
 </ol>
 <p><strong>Diagnostic command:</strong></p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">&quot;</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"</span>
 <span class="s2">import torch</span>
 <span class="s2">import forge</span>
 
 <span class="s2">try:</span>
 <span class="s2">    import monarch</span>
-<span class="s2">    monarch_status = &#39;OK&#39;</span>
+<span class="s2">    monarch_status = 'OK'</span>
 <span class="s2">except Exception as e:</span>
 <span class="s2">    monarch_status = str(e)</span>
 
@@ -999,13 +999,13 @@ python<span class="w"> </span>-m<span class="w"> </span>apps.grpo.main<span clas
 <span class="s2">except Exception as e:</span>
 <span class="s2">    vllm_version = str(e)</span>
 
-<span class="s2">print(f&#39;PyTorch: {torch.__version__}&#39;)</span>
-<span class="s2">print(f&#39;TorchForge: {forge.__version__}&#39;)</span>
-<span class="s2">print(f&#39;Monarch: {monarch_status}&#39;)</span>
-<span class="s2">print(f&#39;vLLM: {vllm_version}&#39;)</span>
-<span class="s2">print(f&#39;CUDA: {torch.version.cuda}&#39;)</span>
-<span class="s2">print(f&#39;GPUs: {torch.cuda.device_count()}&#39;)</span>
-<span class="s2">&quot;</span>
+<span class="s2">print(f'PyTorch: {torch.__version__}')</span>
+<span class="s2">print(f'TorchForge: {forge.__version__}')</span>
+<span class="s2">print(f'Monarch: {monarch_status}')</span>
+<span class="s2">print(f'vLLM: {vllm_version}')</span>
+<span class="s2">print(f'CUDA: {torch.version.cuda}')</span>
+<span class="s2">print(f'GPUs: {torch.cuda.device_count()}')</span>
+<span class="s2">"</span>
 </pre></div>
 </div>
 <p>Include this output in your bug reports!</p>

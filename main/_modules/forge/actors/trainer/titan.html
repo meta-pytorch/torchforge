@@ -761,9 +761,9 @@ document.write(`
 <a class="viewcode-back" href="../../../../api_trainer.html#forge.actors.trainer.TitanTrainer">[docs]</a>
 <span class="nd">@dataclass</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">TitanTrainer</span><span class="p">(</span><span class="n">ForgeActor</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;A generic trainer actor implementation built on top of TorchTitan.</span>
+<span class="w">    </span><span class="sd">"""A generic trainer actor implementation built on top of TorchTitan.</span>
 
-<span class="sd">    Built on top of TorchTitan&#39;s training engine, this actor provides a complete training</span>
+<span class="sd">    Built on top of TorchTitan's training engine, this actor provides a complete training</span>
 <span class="sd">    loop for reinforcement learning. It performs forward and backward passes with gradient</span>
 <span class="sd">    computation, optimization steps, and checkpoint management. Unlike the ReferenceModel</span>
 <span class="sd">    actor which only runs forward passes, RLTrainer actively updates the policy model</span>
@@ -779,7 +779,7 @@ document.write(`
 <span class="sd">    The trainer handles:</span>
 <span class="sd">    - Forward and backward propagation with automatic mixed precision (AMP)</span>
 <span class="sd">    - Optimizer steps with learning rate scheduling</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="n">job</span><span class="p">:</span> <span class="n">Job</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="n">Job</span><span class="p">)</span>
     <span class="n">model</span><span class="p">:</span> <span class="n">Model</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="n">Model</span><span class="p">)</span>
@@ -797,7 +797,7 @@ document.write(`
     <span class="n">memory_estimation</span><span class="p">:</span> <span class="n">MemoryEstimation</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="n">MemoryEstimation</span><span class="p">)</span>
     <span class="c1"># Non JobConfig-related fields</span>
     <span class="n">loss</span><span class="p">:</span> <span class="n">Callable</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">logits</span><span class="p">,</span> <span class="o">**</span><span class="n">targets</span><span class="p">:</span> <span class="n">logits</span>
-    <span class="n">state_dict_key</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;model_state_dict&quot;</span>
+    <span class="n">state_dict_key</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"model_state_dict"</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">__post_init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -808,15 +808,15 @@ document.write(`
                 <span class="nb">setattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">f</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">f</span><span class="o">.</span><span class="n">type</span><span class="p">(</span><span class="o">**</span><span class="n">attr</span><span class="p">))</span>
             <span class="k">elif</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">attr</span><span class="p">,</span> <span class="n">f</span><span class="o">.</span><span class="n">type</span><span class="p">):</span>
                 <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span>
-                    <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">f</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> should be a </span><span class="si">{</span><span class="n">f</span><span class="o">.</span><span class="n">type</span><span class="si">}</span><span class="s2"> type or a dict like object&quot;</span>
+                    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">f</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> should be a </span><span class="si">{</span><span class="n">f</span><span class="o">.</span><span class="n">type</span><span class="si">}</span><span class="s2"> type or a dict like object"</span>
                 <span class="p">)</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">step</span> <span class="o">=</span> <span class="mi">1</span>  <span class="c1"># fragile contract.</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">num_training_steps</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">training</span><span class="o">.</span><span class="n">steps</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">gradient_accumulation_steps</span> <span class="o">=</span> <span class="mi">1</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_accumulated_microbatches</span> <span class="o">=</span> <span class="mi">0</span>
-        <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">&quot;PYTORCH_CUDA_ALLOC_CONF&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;expandable_segments:True&quot;</span>
-        <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Compiling loss&quot;</span><span class="p">)</span>
+        <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">"PYTORCH_CUDA_ALLOC_CONF"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"expandable_segments:True"</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Compiling loss"</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">loss</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">loss</span><span class="p">)</span>
 
     <span class="nd">@endpoint</span>
@@ -824,8 +824,8 @@ document.write(`
         <span class="c1"># TODO: update ForgeEngine to not use ForgeJobConfig</span>
         <span class="n">engine_config</span> <span class="o">=</span> <span class="p">{</span><span class="n">f</span><span class="o">.</span><span class="n">name</span><span class="p">:</span> <span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">f</span><span class="o">.</span><span class="n">name</span><span class="p">)</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">fields</span><span class="p">(</span><span class="bp">self</span><span class="p">)}</span>
         <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="p">{</span>
-            <span class="s2">&quot;loss&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;state_dict_key&quot;</span><span class="p">,</span>
+            <span class="s2">"loss"</span><span class="p">,</span>
+            <span class="s2">"state_dict_key"</span><span class="p">,</span>
         <span class="p">}:</span>
             <span class="n">engine_config</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">key</span><span class="p">)</span>  <span class="c1"># Not part of job config</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">engine</span> <span class="o">=</span> <span class="n">ForgeEngine</span><span class="p">(</span><span class="n">ForgeJobConfig</span><span class="p">(</span><span class="o">**</span><span class="n">engine_config</span><span class="p">))</span>
@@ -841,12 +841,12 @@ document.write(`
 
         <span class="c1"># Create shifted target_ids for next-token prediction</span>
         <span class="c1"># target_ids[i] = input_ids[i+1], with loss_mask applied</span>
-        <span class="n">batch</span><span class="o">.</span><span class="n">loss_inputs</span><span class="p">[</span><span class="s2">&quot;target_ids&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">create_shifted_targets</span><span class="p">(</span>
-            <span class="n">batch</span><span class="o">.</span><span class="n">model_inputs</span><span class="p">[</span><span class="s2">&quot;tokens&quot;</span><span class="p">],</span> <span class="n">batch</span><span class="o">.</span><span class="n">loss_inputs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;loss_mask&quot;</span><span class="p">)</span>
+        <span class="n">batch</span><span class="o">.</span><span class="n">loss_inputs</span><span class="p">[</span><span class="s2">"target_ids"</span><span class="p">]</span> <span class="o">=</span> <span class="n">create_shifted_targets</span><span class="p">(</span>
+            <span class="n">batch</span><span class="o">.</span><span class="n">model_inputs</span><span class="p">[</span><span class="s2">"tokens"</span><span class="p">],</span> <span class="n">batch</span><span class="o">.</span><span class="n">loss_inputs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"loss_mask"</span><span class="p">)</span>
         <span class="p">)</span>
 
         <span class="k">if</span> <span class="n">parallel_dims</span><span class="o">.</span><span class="n">pp_enabled</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span><span class="s2">&quot;PP not implemented yet&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span><span class="s2">"PP not implemented yet"</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">engine</span><span class="o">.</span><span class="n">train_context</span><span class="p">(</span><span class="n">optional_context_parallel_ctx</span><span class="p">):</span>
                 <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">model_parts</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span>
@@ -873,7 +873,7 @@ document.write(`
 
     <span class="nd">@endpoint</span>
     <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">train_step</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">batches</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">TrainBatch</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
-        <span class="n">t</span> <span class="o">=</span> <span class="n">Tracer</span><span class="p">(</span><span class="s2">&quot;rl_trainer_perf/step&quot;</span><span class="p">,</span> <span class="n">timer</span><span class="o">=</span><span class="s2">&quot;gpu&quot;</span><span class="p">,</span> <span class="n">track_memory</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="n">t</span> <span class="o">=</span> <span class="n">Tracer</span><span class="p">(</span><span class="s2">"rl_trainer_perf/step"</span><span class="p">,</span> <span class="n">timer</span><span class="o">=</span><span class="s2">"gpu"</span><span class="p">,</span> <span class="n">track_memory</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
         <span class="n">t</span><span class="o">.</span><span class="n">start</span><span class="p">()</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">engine</span><span class="o">.</span><span class="n">gc_handler</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">step</span><span class="p">)</span>
@@ -884,41 +884,41 @@ document.write(`
         <span class="n">loss</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">forward_backward</span><span class="p">(</span><span class="n">batch</span><span class="p">)</span>
         <span class="n">torch</span><span class="o">.</span><span class="n">distributed</span><span class="o">.</span><span class="n">all_reduce</span><span class="p">(</span><span class="n">loss</span><span class="p">)</span>
 
-        <span class="n">t</span><span class="o">.</span><span class="n">step</span><span class="p">(</span><span class="s2">&quot;forward_backward&quot;</span><span class="p">)</span>
+        <span class="n">t</span><span class="o">.</span><span class="n">step</span><span class="p">(</span><span class="s2">"forward_backward"</span><span class="p">)</span>
 
         <span class="n">current_lr</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">engine</span><span class="o">.</span><span class="n">lr_schedulers</span><span class="o">.</span><span class="n">schedulers</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">get_last_lr</span><span class="p">()[</span><span class="mi">0</span><span class="p">]</span>
-        <span class="n">record_metric</span><span class="p">(</span><span class="s2">&quot;rl_trainer/learning_rate&quot;</span><span class="p">,</span> <span class="n">current_lr</span><span class="p">,</span> <span class="n">Reduce</span><span class="o">.</span><span class="n">MIN</span><span class="p">)</span>
+        <span class="n">record_metric</span><span class="p">(</span><span class="s2">"rl_trainer/learning_rate"</span><span class="p">,</span> <span class="n">current_lr</span><span class="p">,</span> <span class="n">Reduce</span><span class="o">.</span><span class="n">MIN</span><span class="p">)</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">engine</span><span class="o">.</span><span class="n">optimizers</span><span class="o">.</span><span class="n">step</span><span class="p">()</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">engine</span><span class="o">.</span><span class="n">optimizers</span><span class="o">.</span><span class="n">zero_grad</span><span class="p">()</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">engine</span><span class="o">.</span><span class="n">lr_schedulers</span><span class="o">.</span><span class="n">step</span><span class="p">()</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_accumulated_microbatches</span> <span class="o">=</span> <span class="mi">0</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">step</span> <span class="o">+=</span> <span class="mi">1</span>
-        <span class="n">t</span><span class="o">.</span><span class="n">step</span><span class="p">(</span><span class="s2">&quot;optimizer_step&quot;</span><span class="p">)</span>
+        <span class="n">t</span><span class="o">.</span><span class="n">step</span><span class="p">(</span><span class="s2">"optimizer_step"</span><span class="p">)</span>
 
         <span class="c1"># TODO: delete item() to avoid cpu-gpu sync</span>
         <span class="n">loss</span> <span class="o">=</span> <span class="n">loss</span><span class="o">.</span><span class="n">detach</span><span class="p">()</span><span class="o">.</span><span class="n">item</span><span class="p">()</span>
-        <span class="n">record_metric</span><span class="p">(</span><span class="s2">&quot;rl_trainer/loss&quot;</span><span class="p">,</span> <span class="n">loss</span><span class="p">,</span> <span class="n">Reduce</span><span class="o">.</span><span class="n">MEAN</span><span class="p">)</span>
+        <span class="n">record_metric</span><span class="p">(</span><span class="s2">"rl_trainer/loss"</span><span class="p">,</span> <span class="n">loss</span><span class="p">,</span> <span class="n">Reduce</span><span class="o">.</span><span class="n">MEAN</span><span class="p">)</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">engine</span><span class="o">.</span><span class="n">checkpointer</span><span class="o">.</span><span class="n">save</span><span class="p">(</span>
             <span class="n">curr_step</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">step</span><span class="p">,</span>
             <span class="n">last_step</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">step</span> <span class="o">==</span> <span class="bp">self</span><span class="o">.</span><span class="n">num_training_steps</span><span class="p">,</span>
         <span class="p">)</span>
-        <span class="n">t</span><span class="o">.</span><span class="n">step</span><span class="p">(</span><span class="s2">&quot;save_checkpoint&quot;</span><span class="p">)</span>
+        <span class="n">t</span><span class="o">.</span><span class="n">step</span><span class="p">(</span><span class="s2">"save_checkpoint"</span><span class="p">)</span>
         <span class="n">t</span><span class="o">.</span><span class="n">stop</span><span class="p">()</span>
         <span class="k">return</span> <span class="n">loss</span>
 
     <span class="nd">@endpoint</span>
     <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">get_config</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">TrainerConfig</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Get static trainer and model configuration.</span>
+<span class="w">        </span><span class="sd">"""Get static trainer and model configuration.</span>
 
-<span class="sd">        Returns configuration information that doesn&#39;t change during training.</span>
+<span class="sd">        Returns configuration information that doesn't change during training.</span>
 <span class="sd">        For runtime state like current step, use get_status() instead.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            TrainerConfig containing model name, model_config, and parallelism settings</span>
 
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">parallel_dims</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">engine</span><span class="o">.</span><span class="n">parallel_dims</span>
         <span class="n">parallelism</span> <span class="o">=</span> <span class="n">ParallelismConfig</span><span class="p">(</span>
             <span class="n">dp_degree</span><span class="o">=</span><span class="n">parallel_dims</span><span class="o">.</span><span class="n">dp_shard</span> <span class="o">*</span> <span class="n">parallel_dims</span><span class="o">.</span><span class="n">dp_replicate</span><span class="p">,</span>
@@ -939,15 +939,15 @@ document.write(`
 
     <span class="nd">@endpoint</span>
     <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">get_status</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">TrainerStatus</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Get current runtime status of the trainer.</span>
+<span class="w">        </span><span class="sd">"""Get current runtime status of the trainer.</span>
 
-<span class="sd">        Returns dynamic information about the trainer&#39;s current state that changes</span>
+<span class="sd">        Returns dynamic information about the trainer's current state that changes</span>
 <span class="sd">        during training.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            TrainerStatus containing current step and accumulated batch count</span>
 
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="n">TrainerStatus</span><span class="p">(</span>
             <span class="n">step</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">step</span><span class="p">,</span>
             <span class="n">accumulated_microbatches</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_accumulated_microbatches</span><span class="p">,</span>
@@ -955,7 +955,7 @@ document.write(`
 
     <span class="nd">@endpoint</span>
     <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">clear_gradients</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Clear accumulated gradients without applying them.</span>
+<span class="w">        </span><span class="sd">"""Clear accumulated gradients without applying them.</span>
 
 <span class="sd">        Use this when you need to discard accumulated gradients without performing</span>
 <span class="sd">        an optimizer step. Common scenarios:</span>
@@ -965,7 +965,7 @@ document.write(`
 
 <span class="sd">        This is equivalent to calling optimizer.zero_grad() and resetting internal</span>
 <span class="sd">        accumulation counters.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">engine</span><span class="o">.</span><span class="n">optimizers</span><span class="o">.</span><span class="n">zero_grad</span><span class="p">()</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_accumulated_microbatches</span> <span class="o">=</span> <span class="mi">0</span>
 
@@ -976,7 +976,7 @@ document.write(`
         <span class="n">path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">weights_only</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Save trainer state or weights to persistent storage.</span>
+<span class="w">        </span><span class="sd">"""Save trainer state or weights to persistent storage.</span>
 
 <span class="sd">        By default, saves complete training state (model weights, optimizer state,</span>
 <span class="sd">        learning rate scheduler state, and step counter).</span>
@@ -988,29 +988,29 @@ document.write(`
 
 <span class="sd">        Returns:</span>
 <span class="sd">            Full path where checkpoint was saved</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">if</span> <span class="n">name</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span>
-                <span class="s2">&quot;TitanTrainer uses step-based checkpoint naming; custom names are not supported&quot;</span>
+                <span class="s2">"TitanTrainer uses step-based checkpoint naming; custom names are not supported"</span>
             <span class="p">)</span>
         <span class="k">if</span> <span class="n">path</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span>
-                <span class="s2">&quot;TitanTrainer uses the checkpoint.folder from config; custom paths are not supported&quot;</span>
+                <span class="s2">"TitanTrainer uses the checkpoint.folder from config; custom paths are not supported"</span>
             <span class="p">)</span>
         <span class="k">if</span> <span class="n">weights_only</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span>
-                <span class="s2">&quot;weights_only is not supported; TitanTrainer always saves full training state&quot;</span>
+                <span class="s2">"weights_only is not supported; TitanTrainer always saves full training state"</span>
             <span class="p">)</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">engine</span><span class="o">.</span><span class="n">checkpointer</span><span class="o">.</span><span class="n">save</span><span class="p">(</span>
             <span class="n">curr_step</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">step</span><span class="p">,</span>
             <span class="n">last_step</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
         <span class="p">)</span>
-        <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">checkpoint</span><span class="o">.</span><span class="n">folder</span><span class="si">}</span><span class="s2">/step-</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">step</span><span class="si">}</span><span class="s2">&quot;</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">checkpoint</span><span class="o">.</span><span class="n">folder</span><span class="si">}</span><span class="s2">/step-</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">step</span><span class="si">}</span><span class="s2">"</span>
 
     <span class="nd">@endpoint</span>
     <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">load</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Load a previously saved checkpoint.</span>
+<span class="w">        </span><span class="sd">"""Load a previously saved checkpoint.</span>
 
 <span class="sd">        Restores training state from a checkpoint.</span>
 
@@ -1019,29 +1019,29 @@ document.write(`
 
 <span class="sd">        Returns:</span>
 <span class="sd">            Path that was loaded</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">if</span> <span class="n">path</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span>
-                <span class="s2">&quot;TitanTrainer uses the checkpoint.folder from config; custom paths are not supported&quot;</span>
+                <span class="s2">"TitanTrainer uses the checkpoint.folder from config; custom paths are not supported"</span>
             <span class="p">)</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">engine</span><span class="o">.</span><span class="n">checkpointer</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">step</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">step</span><span class="p">)</span>
-        <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">checkpoint</span><span class="o">.</span><span class="n">folder</span><span class="si">}</span><span class="s2">/step-</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">step</span><span class="si">}</span><span class="s2">&quot;</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">checkpoint</span><span class="o">.</span><span class="n">folder</span><span class="si">}</span><span class="s2">/step-</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">step</span><span class="si">}</span><span class="s2">"</span>
 
     <span class="nd">@endpoint</span>
     <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">push_weights</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">policy_version</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Push weights to torchstore in HF format.&quot;&quot;&quot;</span>
-        <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Pushing weights for policy version </span><span class="si">{</span><span class="n">policy_version</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="w">        </span><span class="sd">"""Push weights to torchstore in HF format."""</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Pushing weights for policy version </span><span class="si">{</span><span class="n">policy_version</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
         <span class="n">start_time</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span>
-        <span class="k">if</span> <span class="s2">&quot;model&quot;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">engine</span><span class="o">.</span><span class="n">checkpointer</span><span class="o">.</span><span class="n">states</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;Model state not found in checkpointer state&quot;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="s2">"model"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">engine</span><span class="o">.</span><span class="n">checkpointer</span><span class="o">.</span><span class="n">states</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">"Model state not found in checkpointer state"</span><span class="p">)</span>
 
-        <span class="n">sd</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">engine</span><span class="o">.</span><span class="n">checkpointer</span><span class="o">.</span><span class="n">states</span><span class="p">[</span><span class="s2">&quot;model&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">state_dict</span><span class="p">()</span>
+        <span class="n">sd</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">engine</span><span class="o">.</span><span class="n">checkpointer</span><span class="o">.</span><span class="n">states</span><span class="p">[</span><span class="s2">"model"</span><span class="p">]</span><span class="o">.</span><span class="n">state_dict</span><span class="p">()</span>
         <span class="n">flattened_state_dict</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">flatten_state_dict</span><span class="p">(</span><span class="n">sd</span><span class="p">)</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">engine</span><span class="o">.</span><span class="n">checkpointer</span><span class="o">.</span><span class="n">sd_adapter</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
-                <span class="s2">&quot;Trying to save checkpoint in HF safetensors format, but sd_adapter is not provided.&quot;</span>
+                <span class="s2">"Trying to save checkpoint in HF safetensors format, but sd_adapter is not provided."</span>
             <span class="p">)</span>
         <span class="n">hf_state_dict</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">engine</span><span class="o">.</span><span class="n">checkpointer</span><span class="o">.</span><span class="n">sd_adapter</span><span class="o">.</span><span class="n">to_hf</span><span class="p">(</span><span class="n">flattened_state_dict</span><span class="p">)</span>
 
@@ -1051,7 +1051,7 @@ document.write(`
         <span class="p">]</span>
         <span class="k">await</span> <span class="n">ts</span><span class="o">.</span><span class="n">put_batch</span><span class="p">(</span><span class="n">entries</span><span class="p">)</span>
         <span class="n">end_time</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span>
-        <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Completed weights push in </span><span class="si">%.2f</span><span class="s2"> seconds&quot;</span><span class="p">,</span> <span class="n">end_time</span> <span class="o">-</span> <span class="n">start_time</span><span class="p">)</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Completed weights push in </span><span class="si">%.2f</span><span class="s2"> seconds"</span><span class="p">,</span> <span class="n">end_time</span> <span class="o">-</span> <span class="n">start_time</span><span class="p">)</span>
 
     <span class="nd">@endpoint</span>
     <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">cleanup</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>

@@ -715,7 +715,7 @@ document.write(`
 <span class="c1">#</span>
 <span class="c1"># This source code is licensed under the BSD-style license found in the</span>
 <span class="c1"># LICENSE file in the root directory of this source tree.</span>
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 <span class="sd">Distributed Actor Service Controller</span>
 
 <span class="sd">This module provides a robust service orchestration system for managing distributed</span>
@@ -742,7 +742,7 @@ document.write(`
 
 <span class="sd">    &gt;&gt;&gt; async with service.session():</span>
 <span class="sd">    ...     result = await service.my_endpoint(arg1, arg2)</span>
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">asyncio</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
@@ -767,7 +767,7 @@ document.write(`
 <div class="viewcode-block" id="Service">
 <a class="viewcode-back" href="../../../../api_service.html#forge.controller.service.service.Service">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Service</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Actor-less implementation of Service.</span>
 
 <span class="sd">    This is a temporary solution to disable nested actors, which is proving</span>
@@ -778,7 +778,7 @@ document.write(`
 <span class="sd">        actor_def: Actor class definition to instantiate on each replica</span>
 <span class="sd">        *actor_args: Positional arguments passed to actor constructor</span>
 <span class="sd">        **actor_kwargs: Keyword arguments passed to actor constructor</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
@@ -806,8 +806,8 @@ document.write(`
         <span class="bp">self</span><span class="o">.</span><span class="n">_replicas_to_recover</span> <span class="o">=</span> <span class="p">[]</span>
 
     <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">__initialize__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Initializes the service and starts the health loop.&quot;&quot;&quot;</span>
-        <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Starting service up with </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_cfg</span><span class="o">.</span><span class="n">num_replicas</span><span class="si">}</span><span class="s2"> replicas.&quot;</span><span class="p">)</span>
+<span class="w">        </span><span class="sd">"""Initializes the service and starts the health loop."""</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Starting service up with </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_cfg</span><span class="o">.</span><span class="n">num_replicas</span><span class="si">}</span><span class="s2"> replicas."</span><span class="p">)</span>
 
         <span class="c1"># Initialize the routers</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_default_router</span> <span class="o">=</span> <span class="n">RoundRobinRouter</span><span class="p">()</span>
@@ -829,7 +829,7 @@ document.write(`
             <span class="n">replicas</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">replica</span><span class="p">)</span>
 
         <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span>
-            <span class="sa">f</span><span class="s2">&quot;Queued </span><span class="si">{</span><span class="n">num_replicas</span><span class="si">}</span><span class="s2"> replicas for initialization. Total replicas: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_replicas</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span>
+            <span class="sa">f</span><span class="s2">"Queued </span><span class="si">{</span><span class="n">num_replicas</span><span class="si">}</span><span class="s2"> replicas for initialization. Total replicas: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_replicas</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span>
         <span class="p">)</span>
 
         <span class="c1"># Initialize all replicas in parallel</span>
@@ -842,7 +842,7 @@ document.write(`
         <span class="p">)</span>
 
     <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">_call</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">sess_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">function</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Routes a function call to the appropriate replica with load balancing and fault tolerance.</span>
 
 <span class="sd">        This is the core routing method that handles:</span>
@@ -864,12 +864,12 @@ document.write(`
 <span class="sd">        Raises:</span>
 <span class="sd">            RuntimeError: If no healthy replicas are available</span>
 <span class="sd">            Exception: Any exception raised by the actor endpoint</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="c1"># Check context variables for session state if no explicit sess_id</span>
         <span class="k">if</span> <span class="n">sess_id</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">ctx</span> <span class="o">=</span> <span class="n">_session_context</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="kc">None</span><span class="p">)</span>
             <span class="k">if</span> <span class="n">ctx</span><span class="p">:</span>
-                <span class="n">sess_id</span> <span class="o">=</span> <span class="n">ctx</span><span class="p">[</span><span class="s2">&quot;session_id&quot;</span><span class="p">]</span>
+                <span class="n">sess_id</span> <span class="o">=</span> <span class="n">ctx</span><span class="p">[</span><span class="s2">"session_id"</span><span class="p">]</span>
 
         <span class="n">replica</span> <span class="o">=</span> <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_replica</span><span class="p">(</span><span class="n">sess_id</span><span class="p">)</span>
 
@@ -882,7 +882,7 @@ document.write(`
             <span class="n">future</span><span class="o">=</span><span class="n">asyncio</span><span class="o">.</span><span class="n">Future</span><span class="p">(),</span>
         <span class="p">)</span>
 
-        <span class="c1"># Queue the request using replica&#39;s method</span>
+        <span class="c1"># Queue the request using replica's method</span>
         <span class="k">await</span> <span class="n">replica</span><span class="o">.</span><span class="n">enqueue_request</span><span class="p">(</span><span class="n">request</span><span class="p">)</span>
 
         <span class="c1"># Wait for the result</span>
@@ -892,7 +892,7 @@ document.write(`
             <span class="c1"># If the replica failed, try to retry once</span>
             <span class="k">if</span> <span class="ow">not</span> <span class="n">replica</span><span class="o">.</span><span class="n">healthy</span><span class="p">:</span>
                 <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span>
-                    <span class="sa">f</span><span class="s2">&quot;Replica </span><span class="si">{</span><span class="n">replica</span><span class="o">.</span><span class="n">idx</span><span class="si">}</span><span class="s2"> failed during request, retrying on healthy replica. Exception: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span>
+                    <span class="sa">f</span><span class="s2">"Replica </span><span class="si">{</span><span class="n">replica</span><span class="o">.</span><span class="n">idx</span><span class="si">}</span><span class="s2"> failed during request, retrying on healthy replica. Exception: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span>
                 <span class="p">)</span>
                 <span class="k">return</span> <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">_retry_request_on_healthy_replica</span><span class="p">(</span>
                     <span class="n">sess_id</span><span class="p">,</span> <span class="n">function</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span>
@@ -902,7 +902,7 @@ document.write(`
 <div class="viewcode-block" id="Service.call_all">
 <a class="viewcode-back" href="../../../../api_service.html#forge.controller.service.service.Service.call_all">[docs]</a>
     <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">call_all</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">function</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Broadcasts a function call to all healthy replicas and returns results as a list.</span>
 
 <span class="sd">        Args:</span>
@@ -915,17 +915,17 @@ document.write(`
 
 <span class="sd">        Raises:</span>
 <span class="sd">            RuntimeError: If no healthy replicas are available</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">healthy_replicas</span> <span class="o">=</span> <span class="p">[</span><span class="n">r</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_replicas</span> <span class="k">if</span> <span class="n">r</span><span class="o">.</span><span class="n">healthy</span><span class="p">]</span>
 
         <span class="k">if</span> <span class="ow">not</span> <span class="n">healthy_replicas</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;No healthy replicas available for broadcast call&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">"No healthy replicas available for broadcast call"</span><span class="p">)</span>
 
         <span class="c1"># Create requests for all healthy replicas</span>
         <span class="n">requests</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="k">for</span> <span class="n">replica</span> <span class="ow">in</span> <span class="n">healthy_replicas</span><span class="p">:</span>
             <span class="n">request</span> <span class="o">=</span> <span class="n">ServiceRequest</span><span class="p">(</span>
-                <span class="n">session_id</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>  <span class="c1"># Broadcast calls don&#39;t use sessions</span>
+                <span class="n">session_id</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>  <span class="c1"># Broadcast calls don't use sessions</span>
                 <span class="n">function</span><span class="o">=</span><span class="n">function</span><span class="p">,</span>
                 <span class="n">args</span><span class="o">=</span><span class="n">args</span><span class="p">,</span>
                 <span class="n">kwargs</span><span class="o">=</span><span class="n">kwargs</span><span class="p">,</span>
@@ -945,7 +945,7 @@ document.write(`
                 <span class="n">results</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">result</span><span class="p">)</span>
             <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
                 <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
-                    <span class="sa">f</span><span class="s2">&quot;Request to replica </span><span class="si">{</span><span class="n">replica</span><span class="o">.</span><span class="n">idx</span><span class="si">}</span><span class="s2"> failed during broadcast: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span>
+                    <span class="sa">f</span><span class="s2">"Request to replica </span><span class="si">{</span><span class="n">replica</span><span class="o">.</span><span class="n">idx</span><span class="si">}</span><span class="s2"> failed during broadcast: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span>
                 <span class="p">)</span>
                 <span class="c1"># Add None for failed replicas to maintain indexing</span>
                 <span class="n">results</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="kc">None</span><span class="p">)</span>
@@ -956,7 +956,7 @@ document.write(`
     <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">_retry_request_on_healthy_replica</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span> <span class="n">sess_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">function</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span>
     <span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Retries a failed request on a healthy replica.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Retries a failed request on a healthy replica."""</span>
         <span class="c1"># Force reassignment to a healthy replica (only for session-based calls)</span>
         <span class="k">if</span> <span class="n">sess_id</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">sess_id</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_session_replica_map</span><span class="p">:</span>
             <span class="k">del</span> <span class="bp">self</span><span class="o">.</span><span class="n">_session_replica_map</span><span class="p">[</span><span class="n">sess_id</span><span class="p">]</span>
@@ -965,7 +965,7 @@ document.write(`
         <span class="k">return</span> <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">_call</span><span class="p">(</span><span class="n">sess_id</span><span class="p">,</span> <span class="n">function</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
 
     <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">_migrate_remaining_requests</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">failed_replica</span><span class="p">:</span> <span class="n">Replica</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Migrates remaining requests from a failed replica to healthy replicas.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Migrates remaining requests from a failed replica to healthy replicas."""</span>
         <span class="n">migrated_requests</span> <span class="o">=</span> <span class="p">[]</span>
 
         <span class="c1"># Collect all remaining requests</span>
@@ -980,7 +980,7 @@ document.write(`
             <span class="k">return</span>
 
         <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span>
-            <span class="s2">&quot;Migrating </span><span class="si">%d</span><span class="s2"> requests from failed replica </span><span class="si">%d</span><span class="s2">&quot;</span><span class="p">,</span>
+            <span class="s2">"Migrating </span><span class="si">%d</span><span class="s2"> requests from failed replica </span><span class="si">%d</span><span class="s2">"</span><span class="p">,</span>
             <span class="nb">len</span><span class="p">(</span><span class="n">migrated_requests</span><span class="p">),</span>
             <span class="n">failed_replica</span><span class="o">.</span><span class="n">idx</span><span class="p">,</span>
         <span class="p">)</span>
@@ -994,7 +994,7 @@ document.write(`
             <span class="c1"># No healthy replicas, fail all requests</span>
             <span class="k">for</span> <span class="n">request</span> <span class="ow">in</span> <span class="n">migrated_requests</span><span class="p">:</span>
                 <span class="n">request</span><span class="o">.</span><span class="n">future</span><span class="o">.</span><span class="n">set_exception</span><span class="p">(</span>
-                    <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;No healthy replicas available&quot;</span><span class="p">)</span>
+                    <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">"No healthy replicas available"</span><span class="p">)</span>
                 <span class="p">)</span>
             <span class="k">return</span>
 
@@ -1014,7 +1014,7 @@ document.write(`
 <div class="viewcode-block" id="Service.start_session">
 <a class="viewcode-back" href="../../../../api_service.html#forge.controller.service.service.Service.start_session">[docs]</a>
     <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">start_session</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Starts a new session for stateful request handling.</span>
 
 <span class="sd">        Sessions enable request affinity to specific replicas, maintaining state</span>
@@ -1028,7 +1028,7 @@ document.write(`
 <span class="sd">            &gt;&gt;&gt; session_id = await service.start_session()</span>
 <span class="sd">            &gt;&gt;&gt; result = await service.my_endpoint(session_id, arg1, arg2)</span>
 <span class="sd">            &gt;&gt;&gt; await service.terminate_session(session_id)</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">sess_id</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">uuid</span><span class="o">.</span><span class="n">uuid4</span><span class="p">())</span>
         <span class="n">session</span> <span class="o">=</span> <span class="n">Session</span><span class="p">(</span><span class="n">session_id</span><span class="o">=</span><span class="n">sess_id</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_active_sessions</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">session</span><span class="p">)</span>
@@ -1040,20 +1040,20 @@ document.write(`
 
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_update_service_metrics</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Updates service-level metrics.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Updates service-level metrics."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_metrics</span><span class="o">.</span><span class="n">total_sessions</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_active_sessions</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_metrics</span><span class="o">.</span><span class="n">total_replicas</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_replicas</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_metrics</span><span class="o">.</span><span class="n">healthy_replicas</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="mi">1</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_replicas</span> <span class="k">if</span> <span class="n">r</span><span class="o">.</span><span class="n">healthy</span><span class="p">)</span>
         <span class="c1"># Store direct references to replica metrics for aggregation</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_metrics</span><span class="o">.</span><span class="n">replica_metrics</span> <span class="o">=</span> <span class="p">{}</span>
         <span class="k">for</span> <span class="n">replica</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_replicas</span><span class="p">:</span>
-            <span class="c1"># Use the replica&#39;s own metrics directly</span>
+            <span class="c1"># Use the replica's own metrics directly</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_metrics</span><span class="o">.</span><span class="n">replica_metrics</span><span class="p">[</span><span class="n">replica</span><span class="o">.</span><span class="n">idx</span><span class="p">]</span> <span class="o">=</span> <span class="n">replica</span><span class="o">.</span><span class="n">metrics</span>
 
 <div class="viewcode-block" id="Service.get_metrics">
 <a class="viewcode-back" href="../../../../api_service.html#forge.controller.service.service.Service.get_metrics">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_metrics</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ServiceMetrics</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Get comprehensive service metrics for monitoring and analysis.</span>
 
 <span class="sd">        Returns detailed metrics including per-replica performance data,</span>
@@ -1064,9 +1064,9 @@ document.write(`
 
 <span class="sd">        Example:</span>
 <span class="sd">            &gt;&gt;&gt; metrics = service.get_metrics()</span>
-<span class="sd">            &gt;&gt;&gt; print(f&quot;Request rate: {metrics.get_total_request_rate():.1f} req/s&quot;)</span>
-<span class="sd">            &gt;&gt;&gt; print(f&quot;Queue depth: {metrics.get_avg_queue_depth():.1f}&quot;)</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">            &gt;&gt;&gt; print(f"Request rate: {metrics.get_total_request_rate():.1f} req/s")</span>
+<span class="sd">            &gt;&gt;&gt; print(f"Queue depth: {metrics.get_avg_queue_depth():.1f}")</span>
+<span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_update_service_metrics</span><span class="p">()</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_metrics</span></div>
 
@@ -1074,7 +1074,7 @@ document.write(`
 <div class="viewcode-block" id="Service.get_metrics_summary">
 <a class="viewcode-back" href="../../../../api_service.html#forge.controller.service.service.Service.get_metrics_summary">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_metrics_summary</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Get a summary of key metrics for monitoring and debugging.</span>
 
 <span class="sd">        Provides a structured summary of service and replica metrics in a format</span>
@@ -1085,25 +1085,25 @@ document.write(`
 
 <span class="sd">        Example:</span>
 <span class="sd">            &gt;&gt;&gt; summary = service.get_metrics_summary()</span>
-<span class="sd">            &gt;&gt;&gt; print(f&quot;Healthy replicas: {summary[&#39;service&#39;][&#39;healthy_replicas&#39;]}&quot;)</span>
-<span class="sd">            &gt;&gt;&gt; for idx, metrics in summary[&#39;replicas&#39;].items():</span>
-<span class="sd">            ...     print(f&quot;Replica {idx}: {metrics[&#39;request_rate&#39;]:.1f} req/s&quot;)</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">            &gt;&gt;&gt; print(f"Healthy replicas: {summary['service']['healthy_replicas']}")</span>
+<span class="sd">            &gt;&gt;&gt; for idx, metrics in summary['replicas'].items():</span>
+<span class="sd">            ...     print(f"Replica {idx}: {metrics['request_rate']:.1f} req/s")</span>
+<span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_update_service_metrics</span><span class="p">()</span>
 
         <span class="n">summary</span> <span class="o">=</span> <span class="p">{</span>
-            <span class="s2">&quot;service&quot;</span><span class="p">:</span> <span class="p">{</span>
-                <span class="s2">&quot;total_sessions&quot;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">_metrics</span><span class="o">.</span><span class="n">total_sessions</span><span class="p">,</span>
-                <span class="s2">&quot;healthy_replicas&quot;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">_metrics</span><span class="o">.</span><span class="n">healthy_replicas</span><span class="p">,</span>
-                <span class="s2">&quot;total_replicas&quot;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">_metrics</span><span class="o">.</span><span class="n">total_replicas</span><span class="p">,</span>
-                <span class="s2">&quot;total_request_rate&quot;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">_metrics</span><span class="o">.</span><span class="n">get_total_request_rate</span><span class="p">(),</span>
-                <span class="s2">&quot;avg_queue_depth&quot;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">_metrics</span><span class="o">.</span><span class="n">get_avg_queue_depth</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_replicas</span><span class="p">),</span>
-                <span class="s2">&quot;avg_capacity_utilization&quot;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">_metrics</span><span class="o">.</span><span class="n">get_avg_capacity_utilization</span><span class="p">(</span>
+            <span class="s2">"service"</span><span class="p">:</span> <span class="p">{</span>
+                <span class="s2">"total_sessions"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">_metrics</span><span class="o">.</span><span class="n">total_sessions</span><span class="p">,</span>
+                <span class="s2">"healthy_replicas"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">_metrics</span><span class="o">.</span><span class="n">healthy_replicas</span><span class="p">,</span>
+                <span class="s2">"total_replicas"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">_metrics</span><span class="o">.</span><span class="n">total_replicas</span><span class="p">,</span>
+                <span class="s2">"total_request_rate"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">_metrics</span><span class="o">.</span><span class="n">get_total_request_rate</span><span class="p">(),</span>
+                <span class="s2">"avg_queue_depth"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">_metrics</span><span class="o">.</span><span class="n">get_avg_queue_depth</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_replicas</span><span class="p">),</span>
+                <span class="s2">"avg_capacity_utilization"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">_metrics</span><span class="o">.</span><span class="n">get_avg_capacity_utilization</span><span class="p">(</span>
                     <span class="bp">self</span><span class="o">.</span><span class="n">_replicas</span>
                 <span class="p">),</span>
-                <span class="s2">&quot;sessions_per_replica&quot;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">_metrics</span><span class="o">.</span><span class="n">get_sessions_per_replica</span><span class="p">(),</span>
+                <span class="s2">"sessions_per_replica"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">_metrics</span><span class="o">.</span><span class="n">get_sessions_per_replica</span><span class="p">(),</span>
             <span class="p">},</span>
-            <span class="s2">&quot;replicas&quot;</span><span class="p">:</span> <span class="p">{},</span>
+            <span class="s2">"replicas"</span><span class="p">:</span> <span class="p">{},</span>
         <span class="p">}</span>
 
         <span class="k">for</span> <span class="n">replica</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_replicas</span><span class="p">:</span>
@@ -1116,16 +1116,16 @@ document.write(`
                 <span class="k">if</span> <span class="n">replica_idx</span> <span class="o">==</span> <span class="n">replica</span><span class="o">.</span><span class="n">idx</span>
             <span class="p">)</span>
 
-            <span class="n">summary</span><span class="p">[</span><span class="s2">&quot;replicas&quot;</span><span class="p">][</span><span class="n">replica</span><span class="o">.</span><span class="n">idx</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
-                <span class="s2">&quot;total_requests&quot;</span><span class="p">:</span> <span class="n">metrics</span><span class="o">.</span><span class="n">total_requests</span><span class="p">,</span>
-                <span class="s2">&quot;successful_requests&quot;</span><span class="p">:</span> <span class="n">metrics</span><span class="o">.</span><span class="n">successful_requests</span><span class="p">,</span>
-                <span class="s2">&quot;failed_requests&quot;</span><span class="p">:</span> <span class="n">metrics</span><span class="o">.</span><span class="n">failed_requests</span><span class="p">,</span>
-                <span class="s2">&quot;request_rate&quot;</span><span class="p">:</span> <span class="n">metrics</span><span class="o">.</span><span class="n">get_request_rate</span><span class="p">(),</span>
-                <span class="s2">&quot;avg_latency&quot;</span><span class="p">:</span> <span class="n">metrics</span><span class="o">.</span><span class="n">get_avg_latency</span><span class="p">(),</span>
-                <span class="s2">&quot;active_requests&quot;</span><span class="p">:</span> <span class="n">replica</span><span class="o">.</span><span class="n">active_requests</span><span class="p">,</span>  <span class="c1"># Get from replica</span>
-                <span class="s2">&quot;queue_depth&quot;</span><span class="p">:</span> <span class="n">replica</span><span class="o">.</span><span class="n">qsize</span><span class="p">(),</span>
-                <span class="s2">&quot;assigned_sessions&quot;</span><span class="p">:</span> <span class="n">assigned_sessions</span><span class="p">,</span>  <span class="c1"># Calculate from session map</span>
-                <span class="s2">&quot;capacity_utilization&quot;</span><span class="p">:</span> <span class="n">replica</span><span class="o">.</span><span class="n">capacity_utilization</span><span class="p">,</span>  <span class="c1"># Get from replica</span>
+            <span class="n">summary</span><span class="p">[</span><span class="s2">"replicas"</span><span class="p">][</span><span class="n">replica</span><span class="o">.</span><span class="n">idx</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+                <span class="s2">"total_requests"</span><span class="p">:</span> <span class="n">metrics</span><span class="o">.</span><span class="n">total_requests</span><span class="p">,</span>
+                <span class="s2">"successful_requests"</span><span class="p">:</span> <span class="n">metrics</span><span class="o">.</span><span class="n">successful_requests</span><span class="p">,</span>
+                <span class="s2">"failed_requests"</span><span class="p">:</span> <span class="n">metrics</span><span class="o">.</span><span class="n">failed_requests</span><span class="p">,</span>
+                <span class="s2">"request_rate"</span><span class="p">:</span> <span class="n">metrics</span><span class="o">.</span><span class="n">get_request_rate</span><span class="p">(),</span>
+                <span class="s2">"avg_latency"</span><span class="p">:</span> <span class="n">metrics</span><span class="o">.</span><span class="n">get_avg_latency</span><span class="p">(),</span>
+                <span class="s2">"active_requests"</span><span class="p">:</span> <span class="n">replica</span><span class="o">.</span><span class="n">active_requests</span><span class="p">,</span>  <span class="c1"># Get from replica</span>
+                <span class="s2">"queue_depth"</span><span class="p">:</span> <span class="n">replica</span><span class="o">.</span><span class="n">qsize</span><span class="p">(),</span>
+                <span class="s2">"assigned_sessions"</span><span class="p">:</span> <span class="n">assigned_sessions</span><span class="p">,</span>  <span class="c1"># Calculate from session map</span>
+                <span class="s2">"capacity_utilization"</span><span class="p">:</span> <span class="n">replica</span><span class="o">.</span><span class="n">capacity_utilization</span><span class="p">,</span>  <span class="c1"># Get from replica</span>
             <span class="p">}</span>
 
         <span class="k">return</span> <span class="n">summary</span></div>
@@ -1134,7 +1134,7 @@ document.write(`
 <div class="viewcode-block" id="Service.terminate_session">
 <a class="viewcode-back" href="../../../../api_service.html#forge.controller.service.service.Service.terminate_session">[docs]</a>
     <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">terminate_session</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">sess_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Terminates an active session and cleans up associated resources.</span>
 
 <span class="sd">        Removes the session from active tracking, clears replica assignments,</span>
@@ -1148,8 +1148,8 @@ document.write(`
 <span class="sd">            &gt;&gt;&gt; session_id = await service.start_session()</span>
 <span class="sd">            &gt;&gt;&gt; # ... use session for requests ...</span>
 <span class="sd">            &gt;&gt;&gt; await service.terminate_session(session_id)</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;Terminating session </span><span class="si">%s</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">sess_id</span><span class="p">)</span>
+<span class="sd">        """</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">"Terminating session </span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span> <span class="n">sess_id</span><span class="p">)</span>
 
         <span class="c1"># Remove from active sessions</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_active_sessions</span> <span class="o">=</span> <span class="p">[</span>
@@ -1165,13 +1165,13 @@ document.write(`
 
 
     <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">_health_loop</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">poll_rate_s</span><span class="p">:</span> <span class="nb">float</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Runs the health loop to monitor and recover replicas.</span>
+<span class="w">        </span><span class="sd">"""Runs the health loop to monitor and recover replicas.</span>
 
 <span class="sd">        This loop continuously checks the health of replicas and recovers</span>
 <span class="sd">        failed replicas by reinitializing their proc_meshes. It also</span>
 <span class="sd">        periodically updates service metrics to reflect the current state.</span>
 
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">while</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">_shutdown_requested</span><span class="p">:</span>
             <span class="c1"># Process any replicas that need recovery</span>
             <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">_recover_replicas</span><span class="p">()</span>
@@ -1184,7 +1184,7 @@ document.write(`
 
             <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="n">failed_replicas</span><span class="p">):</span>
                 <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span>
-                    <span class="s2">&quot;[HEALTH LOOP] Detected </span><span class="si">%d</span><span class="s2"> failed replicas: </span><span class="si">%s</span><span class="s2">&quot;</span><span class="p">,</span>
+                    <span class="s2">"[HEALTH LOOP] Detected </span><span class="si">%d</span><span class="s2"> failed replicas: </span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span>
                     <span class="nb">len</span><span class="p">(</span><span class="n">failed_replicas</span><span class="p">),</span>
                     <span class="n">pprint</span><span class="o">.</span><span class="n">pformat</span><span class="p">(</span><span class="n">failed_replicas</span><span class="p">),</span>
                 <span class="p">)</span>
@@ -1192,8 +1192,8 @@ document.write(`
 
             <span class="k">await</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="n">poll_rate_s</span><span class="p">)</span>
 
-    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">_get_replica</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">sess_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">&quot;Replica&quot;</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Get a replica for the given session ID.&quot;&quot;&quot;</span>
+    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">_get_replica</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">sess_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">"Replica"</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Get a replica for the given session ID."""</span>
         <span class="n">healthy_replicas</span> <span class="o">=</span> <span class="p">[</span><span class="n">r</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_replicas</span> <span class="k">if</span> <span class="n">r</span><span class="o">.</span><span class="n">healthy</span><span class="p">]</span>
         <span class="k">if</span> <span class="n">sess_id</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="c1"># No session, use the default router</span>
@@ -1206,11 +1206,11 @@ document.write(`
 <div class="viewcode-block" id="Service.stop">
 <a class="viewcode-back" href="../../../../api_service.html#forge.controller.service.service.Service.stop">[docs]</a>
     <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">stop</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Stops the service and all managed replicas.</span>
 <span class="sd">        This method should be called when the service is no longer needed.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;Stopping service...&quot;</span><span class="p">)</span>
+<span class="sd">        """</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">"Stopping service..."</span><span class="p">)</span>
         <span class="c1"># Signal shutdown to health loop</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_shutdown_requested</span> <span class="o">=</span> <span class="kc">True</span>
 
@@ -1218,14 +1218,14 @@ document.write(`
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_health_task</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">try</span><span class="p">:</span>
                 <span class="k">await</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">wait_for</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_health_task</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="mf">5.0</span><span class="p">)</span>
-                <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Health loop stopped gracefully.&quot;</span><span class="p">)</span>
+                <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Health loop stopped gracefully."</span><span class="p">)</span>
             <span class="k">except</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">TimeoutError</span><span class="p">:</span>
-                <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s2">&quot;Health loop didn&#39;t stop gracefully, cancelling...&quot;</span><span class="p">)</span>
+                <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s2">"Health loop didn't stop gracefully, cancelling..."</span><span class="p">)</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">_health_task</span><span class="o">.</span><span class="n">cancel</span><span class="p">()</span>
                 <span class="k">try</span><span class="p">:</span>
                     <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">_health_task</span>
                 <span class="k">except</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">CancelledError</span><span class="p">:</span>
-                    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Health loop task cancelled.&quot;</span><span class="p">)</span>
+                    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Health loop task cancelled."</span><span class="p">)</span>
 
         <span class="c1"># Stop all replicas using their stop method</span>
         <span class="k">await</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">gather</span><span class="p">(</span>
@@ -1235,21 +1235,21 @@ document.write(`
 
 
     <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">_recover_replicas</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Recovers unhealthy queued replicas.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Recovers unhealthy queued replicas."""</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">_replicas_to_recover</span><span class="p">:</span>
             <span class="k">return</span>
 
         <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span>
-            <span class="s2">&quot;Recovering replicas: </span><span class="si">%s</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">pprint</span><span class="o">.</span><span class="n">pformat</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_replicas_to_recover</span><span class="p">)</span>
+            <span class="s2">"Recovering replicas: </span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span> <span class="n">pprint</span><span class="o">.</span><span class="n">pformat</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_replicas_to_recover</span><span class="p">)</span>
         <span class="p">)</span>
 
         <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">_recover</span><span class="p">(</span><span class="n">replica</span><span class="p">):</span>
-<span class="w">            </span><span class="sd">&quot;&quot;&quot;Recover a single replica.&quot;&quot;&quot;</span>
+<span class="w">            </span><span class="sd">"""Recover a single replica."""</span>
             <span class="k">try</span><span class="p">:</span>
                 <span class="k">await</span> <span class="n">replica</span><span class="o">.</span><span class="n">recover</span><span class="p">()</span>
-                <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;Successfully recovered replica </span><span class="si">%d</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">replica</span><span class="o">.</span><span class="n">idx</span><span class="p">)</span>
+                <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">"Successfully recovered replica </span><span class="si">%d</span><span class="s2">"</span><span class="p">,</span> <span class="n">replica</span><span class="o">.</span><span class="n">idx</span><span class="p">)</span>
             <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-                <span class="n">logger</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="s2">&quot;Failed to recover replica </span><span class="si">%d</span><span class="s2">: </span><span class="si">%s</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">replica</span><span class="o">.</span><span class="n">idx</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span>
+                <span class="n">logger</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="s2">"Failed to recover replica </span><span class="si">%d</span><span class="s2">: </span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span> <span class="n">replica</span><span class="o">.</span><span class="n">idx</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span>
                 <span class="n">replica</span><span class="o">.</span><span class="n">mark_failed</span><span class="p">()</span>
 
         <span class="n">recovery_tasks</span> <span class="o">=</span> <span class="p">[</span>
@@ -1261,7 +1261,7 @@ document.write(`
         <span class="bp">self</span><span class="o">.</span><span class="n">_replicas_to_recover</span><span class="o">.</span><span class="n">clear</span><span class="p">()</span>
 
     <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">_migrate_replica_workload</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">replica_to_remove</span><span class="p">:</span> <span class="n">Replica</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Migrates all workload from a replica that&#39;s being removed.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Migrates all workload from a replica that's being removed."""</span>
         <span class="c1"># Migrate queued requests</span>
         <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">_migrate_remaining_requests</span><span class="p">(</span><span class="n">replica_to_remove</span><span class="p">)</span>
 
@@ -1274,53 +1274,53 @@ document.write(`
 
         <span class="k">for</span> <span class="n">sess_id</span> <span class="ow">in</span> <span class="n">sessions_to_reassign</span><span class="p">:</span>
             <span class="k">del</span> <span class="bp">self</span><span class="o">.</span><span class="n">_session_replica_map</span><span class="p">[</span><span class="n">sess_id</span><span class="p">]</span>
-            <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;Session </span><span class="si">%s</span><span class="s2"> will be reassigned on next request&quot;</span><span class="p">,</span> <span class="n">sess_id</span><span class="p">)</span>
+            <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">"Session </span><span class="si">%s</span><span class="s2"> will be reassigned on next request"</span><span class="p">,</span> <span class="n">sess_id</span><span class="p">)</span>
 
     <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">_get_internal_state</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Gets comprehensive internal state for testing purposes.</span>
 
 <span class="sd">        This is intended for testing/debugging only, it should not</span>
 <span class="sd">        be relied upon in actual production code.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="c1"># Ensure metrics are up to date</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_update_service_metrics</span><span class="p">()</span>
 
         <span class="k">return</span> <span class="p">{</span>
             <span class="c1"># Session management state</span>
-            <span class="s2">&quot;session_replica_map&quot;</span><span class="p">:</span> <span class="nb">dict</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_session_replica_map</span><span class="p">),</span>  <span class="c1"># Copy for safety</span>
-            <span class="s2">&quot;active_sessions&quot;</span><span class="p">:</span> <span class="p">[</span><span class="n">s</span><span class="o">.</span><span class="n">session_id</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_active_sessions</span><span class="p">],</span>
-            <span class="s2">&quot;id_session_map&quot;</span><span class="p">:</span> <span class="nb">dict</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_id_session_map</span><span class="p">),</span>  <span class="c1"># Copy for safety</span>
+            <span class="s2">"session_replica_map"</span><span class="p">:</span> <span class="nb">dict</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_session_replica_map</span><span class="p">),</span>  <span class="c1"># Copy for safety</span>
+            <span class="s2">"active_sessions"</span><span class="p">:</span> <span class="p">[</span><span class="n">s</span><span class="o">.</span><span class="n">session_id</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_active_sessions</span><span class="p">],</span>
+            <span class="s2">"id_session_map"</span><span class="p">:</span> <span class="nb">dict</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_id_session_map</span><span class="p">),</span>  <span class="c1"># Copy for safety</span>
             <span class="c1"># Replica state</span>
-            <span class="s2">&quot;replicas&quot;</span><span class="p">:</span> <span class="p">[</span>
+            <span class="s2">"replicas"</span><span class="p">:</span> <span class="p">[</span>
                 <span class="p">{</span>
-                    <span class="s2">&quot;idx&quot;</span><span class="p">:</span> <span class="n">replica</span><span class="o">.</span><span class="n">idx</span><span class="p">,</span>
-                    <span class="s2">&quot;state&quot;</span><span class="p">:</span> <span class="n">replica</span><span class="o">.</span><span class="n">state</span><span class="o">.</span><span class="n">value</span><span class="p">,</span>
-                    <span class="s2">&quot;healthy&quot;</span><span class="p">:</span> <span class="n">replica</span><span class="o">.</span><span class="n">healthy</span><span class="p">,</span>
-                    <span class="s2">&quot;failed&quot;</span><span class="p">:</span> <span class="n">replica</span><span class="o">.</span><span class="n">failed</span><span class="p">,</span>
-                    <span class="s2">&quot;active_requests&quot;</span><span class="p">:</span> <span class="n">replica</span><span class="o">.</span><span class="n">active_requests</span><span class="p">,</span>
-                    <span class="s2">&quot;queue_size&quot;</span><span class="p">:</span> <span class="n">replica</span><span class="o">.</span><span class="n">request_queue</span><span class="o">.</span><span class="n">qsize</span><span class="p">(),</span>
-                    <span class="s2">&quot;capacity_utilization&quot;</span><span class="p">:</span> <span class="n">replica</span><span class="o">.</span><span class="n">capacity_utilization</span><span class="p">,</span>
+                    <span class="s2">"idx"</span><span class="p">:</span> <span class="n">replica</span><span class="o">.</span><span class="n">idx</span><span class="p">,</span>
+                    <span class="s2">"state"</span><span class="p">:</span> <span class="n">replica</span><span class="o">.</span><span class="n">state</span><span class="o">.</span><span class="n">value</span><span class="p">,</span>
+                    <span class="s2">"healthy"</span><span class="p">:</span> <span class="n">replica</span><span class="o">.</span><span class="n">healthy</span><span class="p">,</span>
+                    <span class="s2">"failed"</span><span class="p">:</span> <span class="n">replica</span><span class="o">.</span><span class="n">failed</span><span class="p">,</span>
+                    <span class="s2">"active_requests"</span><span class="p">:</span> <span class="n">replica</span><span class="o">.</span><span class="n">active_requests</span><span class="p">,</span>
+                    <span class="s2">"queue_size"</span><span class="p">:</span> <span class="n">replica</span><span class="o">.</span><span class="n">request_queue</span><span class="o">.</span><span class="n">qsize</span><span class="p">(),</span>
+                    <span class="s2">"capacity_utilization"</span><span class="p">:</span> <span class="n">replica</span><span class="o">.</span><span class="n">capacity_utilization</span><span class="p">,</span>
                 <span class="p">}</span>
                 <span class="k">for</span> <span class="n">replica</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_replicas</span>
             <span class="p">],</span>
             <span class="c1"># Load balancing state</span>
             <span class="c1"># Service-level state</span>
-            <span class="s2">&quot;total_replicas&quot;</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_replicas</span><span class="p">),</span>
-            <span class="s2">&quot;healthy_replica_count&quot;</span><span class="p">:</span> <span class="nb">sum</span><span class="p">(</span><span class="mi">1</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_replicas</span> <span class="k">if</span> <span class="n">r</span><span class="o">.</span><span class="n">healthy</span><span class="p">),</span>
-            <span class="s2">&quot;shutdown_requested&quot;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">_shutdown_requested</span><span class="p">,</span>
+            <span class="s2">"total_replicas"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_replicas</span><span class="p">),</span>
+            <span class="s2">"healthy_replica_count"</span><span class="p">:</span> <span class="nb">sum</span><span class="p">(</span><span class="mi">1</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_replicas</span> <span class="k">if</span> <span class="n">r</span><span class="o">.</span><span class="n">healthy</span><span class="p">),</span>
+            <span class="s2">"shutdown_requested"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">_shutdown_requested</span><span class="p">,</span>
             <span class="c1"># Metrics summary</span>
-            <span class="s2">&quot;total_sessions&quot;</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_active_sessions</span><span class="p">),</span>
-            <span class="s2">&quot;replica_count&quot;</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_replicas</span><span class="p">),</span>
+            <span class="s2">"total_sessions"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_active_sessions</span><span class="p">),</span>
+            <span class="s2">"replica_count"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_replicas</span><span class="p">),</span>
         <span class="p">}</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;Service(actor=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_actor_def</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">)&quot;</span></div>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">"Service(actor=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_actor_def</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">)"</span></div>
 
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">ServiceActor</span><span class="p">(</span><span class="n">Actor</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Distributed Actor Service Controller</span>
 
 <span class="sd">    A service orchestration system that manages multiple replicas of actor-based</span>
@@ -1331,7 +1331,7 @@ document.write(`
 <span class="sd">        actor_def: Actor class definition to instantiate on each replica</span>
 <span class="sd">        *actor_args: Positional arguments passed to actor constructor</span>
 <span class="sd">        **actor_kwargs: Keyword arguments passed to actor constructor</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">cfg</span><span class="p">:</span> <span class="n">ServiceConfig</span><span class="p">,</span> <span class="n">actor_def</span><span class="p">,</span> <span class="n">actor_kwargs</span><span class="p">:</span> <span class="nb">dict</span><span class="p">):</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_service</span> <span class="o">=</span> <span class="n">Service</span><span class="p">()</span>
@@ -1355,8 +1355,8 @@ document.write(`
 
     <span class="nd">@endpoint</span>
     <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">__initialize__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Initializes the service and starts the health loop.&quot;&quot;&quot;</span>
-        <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Starting service up with </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_cfg</span><span class="o">.</span><span class="n">num_replicas</span><span class="si">}</span><span class="s2"> replicas.&quot;</span><span class="p">)</span>
+<span class="w">        </span><span class="sd">"""Initializes the service and starts the health loop."""</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Starting service up with </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_cfg</span><span class="o">.</span><span class="n">num_replicas</span><span class="si">}</span><span class="s2"> replicas."</span><span class="p">)</span>
         <span class="n">replicas</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="n">num_replicas</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_cfg</span><span class="o">.</span><span class="n">num_replicas</span>
         <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">num_replicas</span><span class="p">):</span>
@@ -1371,7 +1371,7 @@ document.write(`
             <span class="n">replicas</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">replica</span><span class="p">)</span>
 
         <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span>
-            <span class="sa">f</span><span class="s2">&quot;Queued </span><span class="si">{</span><span class="n">num_replicas</span><span class="si">}</span><span class="s2"> replicas for initialization. Total replicas: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_replicas</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span>
+            <span class="sa">f</span><span class="s2">"Queued </span><span class="si">{</span><span class="n">num_replicas</span><span class="si">}</span><span class="s2"> replicas for initialization. Total replicas: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_replicas</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span>
         <span class="p">)</span>
 
         <span class="c1"># Initialize all replicas in parallel</span>
@@ -1388,7 +1388,7 @@ document.write(`
         <span class="k">return</span> <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">_call</span><span class="p">(</span><span class="n">sess_id</span><span class="p">,</span> <span class="n">function</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
 
     <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">_call</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">sess_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">function</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Routes a function call to the appropriate replica with load balancing and fault tolerance.</span>
 
 <span class="sd">        This is the core routing method that handles:</span>
@@ -1410,12 +1410,12 @@ document.write(`
 <span class="sd">        Raises:</span>
 <span class="sd">            RuntimeError: If no healthy replicas are available</span>
 <span class="sd">            Exception: Any exception raised by the actor endpoint</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="c1"># Check context variables for session state if no explicit sess_id</span>
         <span class="k">if</span> <span class="n">sess_id</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">ctx</span> <span class="o">=</span> <span class="n">_session_context</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="kc">None</span><span class="p">)</span>
             <span class="k">if</span> <span class="n">ctx</span><span class="p">:</span>
-                <span class="n">sess_id</span> <span class="o">=</span> <span class="n">ctx</span><span class="p">[</span><span class="s2">&quot;session_id&quot;</span><span class="p">]</span>
+                <span class="n">sess_id</span> <span class="o">=</span> <span class="n">ctx</span><span class="p">[</span><span class="s2">"session_id"</span><span class="p">]</span>
 
         <span class="n">replica</span> <span class="o">=</span> <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_replica</span><span class="p">(</span><span class="n">sess_id</span><span class="p">)</span>
 
@@ -1428,7 +1428,7 @@ document.write(`
             <span class="n">future</span><span class="o">=</span><span class="n">asyncio</span><span class="o">.</span><span class="n">Future</span><span class="p">(),</span>
         <span class="p">)</span>
 
-        <span class="c1"># Queue the request using replica&#39;s method</span>
+        <span class="c1"># Queue the request using replica's method</span>
         <span class="k">await</span> <span class="n">replica</span><span class="o">.</span><span class="n">enqueue_request</span><span class="p">(</span><span class="n">request</span><span class="p">)</span>
 
         <span class="c1"># Wait for the result</span>
@@ -1438,7 +1438,7 @@ document.write(`
             <span class="c1"># If the replica failed, try to retry once</span>
             <span class="k">if</span> <span class="ow">not</span> <span class="n">replica</span><span class="o">.</span><span class="n">healthy</span><span class="p">:</span>
                 <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span>
-                    <span class="sa">f</span><span class="s2">&quot;Replica </span><span class="si">{</span><span class="n">replica</span><span class="o">.</span><span class="n">idx</span><span class="si">}</span><span class="s2"> failed during request, retrying on healthy replica. Exception: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span>
+                    <span class="sa">f</span><span class="s2">"Replica </span><span class="si">{</span><span class="n">replica</span><span class="o">.</span><span class="n">idx</span><span class="si">}</span><span class="s2"> failed during request, retrying on healthy replica. Exception: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span>
                 <span class="p">)</span>
                 <span class="k">return</span> <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">_retry_request_on_healthy_replica</span><span class="p">(</span>
                     <span class="n">sess_id</span><span class="p">,</span> <span class="n">function</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span>
@@ -1447,7 +1447,7 @@ document.write(`
 
     <span class="nd">@endpoint</span>
     <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">call_all</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">function</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Broadcasts a function call to all healthy replicas and returns results as a list.</span>
 
 <span class="sd">        Args:</span>
@@ -1460,17 +1460,17 @@ document.write(`
 
 <span class="sd">        Raises:</span>
 <span class="sd">            RuntimeError: If no healthy replicas are available</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">healthy_replicas</span> <span class="o">=</span> <span class="p">[</span><span class="n">r</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_replicas</span> <span class="k">if</span> <span class="n">r</span><span class="o">.</span><span class="n">healthy</span><span class="p">]</span>
 
         <span class="k">if</span> <span class="ow">not</span> <span class="n">healthy_replicas</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;No healthy replicas available for broadcast call&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">"No healthy replicas available for broadcast call"</span><span class="p">)</span>
 
         <span class="c1"># Create requests for all healthy replicas</span>
         <span class="n">requests</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="k">for</span> <span class="n">replica</span> <span class="ow">in</span> <span class="n">healthy_replicas</span><span class="p">:</span>
             <span class="n">request</span> <span class="o">=</span> <span class="n">ServiceRequest</span><span class="p">(</span>
-                <span class="n">session_id</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>  <span class="c1"># Broadcast calls don&#39;t use sessions</span>
+                <span class="n">session_id</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>  <span class="c1"># Broadcast calls don't use sessions</span>
                 <span class="n">function</span><span class="o">=</span><span class="n">function</span><span class="p">,</span>
                 <span class="n">args</span><span class="o">=</span><span class="n">args</span><span class="p">,</span>
                 <span class="n">kwargs</span><span class="o">=</span><span class="n">kwargs</span><span class="p">,</span>
@@ -1490,7 +1490,7 @@ document.write(`
                 <span class="n">results</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">result</span><span class="p">)</span>
             <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
                 <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
-                    <span class="sa">f</span><span class="s2">&quot;Request to replica </span><span class="si">{</span><span class="n">replica</span><span class="o">.</span><span class="n">idx</span><span class="si">}</span><span class="s2"> failed during broadcast: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span>
+                    <span class="sa">f</span><span class="s2">"Request to replica </span><span class="si">{</span><span class="n">replica</span><span class="o">.</span><span class="n">idx</span><span class="si">}</span><span class="s2"> failed during broadcast: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span>
                 <span class="p">)</span>
                 <span class="c1"># Add None for failed replicas to maintain indexing</span>
                 <span class="n">results</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="kc">None</span><span class="p">)</span>
@@ -1500,7 +1500,7 @@ document.write(`
     <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">_retry_request_on_healthy_replica</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span> <span class="n">sess_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">function</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span>
     <span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Retries a failed request on a healthy replica.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Retries a failed request on a healthy replica."""</span>
         <span class="c1"># Force reassignment to a healthy replica (only for session-based calls)</span>
         <span class="k">if</span> <span class="n">sess_id</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">sess_id</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_session_replica_map</span><span class="p">:</span>
             <span class="k">del</span> <span class="bp">self</span><span class="o">.</span><span class="n">_session_replica_map</span><span class="p">[</span><span class="n">sess_id</span><span class="p">]</span>
@@ -1509,7 +1509,7 @@ document.write(`
         <span class="k">return</span> <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">_call</span><span class="p">(</span><span class="n">sess_id</span><span class="p">,</span> <span class="n">function</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
 
     <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">_migrate_remaining_requests</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">failed_replica</span><span class="p">:</span> <span class="n">Replica</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Migrates remaining requests from a failed replica to healthy replicas.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Migrates remaining requests from a failed replica to healthy replicas."""</span>
         <span class="n">migrated_requests</span> <span class="o">=</span> <span class="p">[]</span>
 
         <span class="c1"># Collect all remaining requests</span>
@@ -1524,7 +1524,7 @@ document.write(`
             <span class="k">return</span>
 
         <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span>
-            <span class="s2">&quot;Migrating </span><span class="si">%d</span><span class="s2"> requests from failed replica </span><span class="si">%d</span><span class="s2">&quot;</span><span class="p">,</span>
+            <span class="s2">"Migrating </span><span class="si">%d</span><span class="s2"> requests from failed replica </span><span class="si">%d</span><span class="s2">"</span><span class="p">,</span>
             <span class="nb">len</span><span class="p">(</span><span class="n">migrated_requests</span><span class="p">),</span>
             <span class="n">failed_replica</span><span class="o">.</span><span class="n">idx</span><span class="p">,</span>
         <span class="p">)</span>
@@ -1538,7 +1538,7 @@ document.write(`
             <span class="c1"># No healthy replicas, fail all requests</span>
             <span class="k">for</span> <span class="n">request</span> <span class="ow">in</span> <span class="n">migrated_requests</span><span class="p">:</span>
                 <span class="n">request</span><span class="o">.</span><span class="n">future</span><span class="o">.</span><span class="n">set_exception</span><span class="p">(</span>
-                    <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;No healthy replicas available&quot;</span><span class="p">)</span>
+                    <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">"No healthy replicas available"</span><span class="p">)</span>
                 <span class="p">)</span>
             <span class="k">return</span>
 
@@ -1557,7 +1557,7 @@ document.write(`
 
     <span class="nd">@endpoint</span>
     <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">start_session</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Starts a new session for stateful request handling.</span>
 
 <span class="sd">        Sessions enable request affinity to specific replicas, maintaining state</span>
@@ -1571,7 +1571,7 @@ document.write(`
 <span class="sd">            &gt;&gt;&gt; session_id = await service.start_session()</span>
 <span class="sd">            &gt;&gt;&gt; result = await service.my_endpoint(session_id, arg1, arg2)</span>
 <span class="sd">            &gt;&gt;&gt; await service.terminate_session(session_id)</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">sess_id</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">uuid</span><span class="o">.</span><span class="n">uuid4</span><span class="p">())</span>
         <span class="n">session</span> <span class="o">=</span> <span class="n">Session</span><span class="p">(</span><span class="n">session_id</span><span class="o">=</span><span class="n">sess_id</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_active_sessions</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">session</span><span class="p">)</span>
@@ -1582,19 +1582,19 @@ document.write(`
         <span class="k">return</span> <span class="n">sess_id</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_update_service_metrics</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Updates service-level metrics.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Updates service-level metrics."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_metrics</span><span class="o">.</span><span class="n">total_sessions</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_active_sessions</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_metrics</span><span class="o">.</span><span class="n">total_replicas</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_replicas</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_metrics</span><span class="o">.</span><span class="n">healthy_replicas</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="mi">1</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_replicas</span> <span class="k">if</span> <span class="n">r</span><span class="o">.</span><span class="n">healthy</span><span class="p">)</span>
         <span class="c1"># Store direct references to replica metrics for aggregation</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_metrics</span><span class="o">.</span><span class="n">replica_metrics</span> <span class="o">=</span> <span class="p">{}</span>
         <span class="k">for</span> <span class="n">replica</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_replicas</span><span class="p">:</span>
-            <span class="c1"># Use the replica&#39;s own metrics directly</span>
+            <span class="c1"># Use the replica's own metrics directly</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_metrics</span><span class="o">.</span><span class="n">replica_metrics</span><span class="p">[</span><span class="n">replica</span><span class="o">.</span><span class="n">idx</span><span class="p">]</span> <span class="o">=</span> <span class="n">replica</span><span class="o">.</span><span class="n">metrics</span>
 
     <span class="nd">@endpoint</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_metrics</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ServiceMetrics</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Get comprehensive service metrics for monitoring and analysis.</span>
 
 <span class="sd">        Returns detailed metrics including per-replica performance data,</span>
@@ -1605,15 +1605,15 @@ document.write(`
 
 <span class="sd">        Example:</span>
 <span class="sd">            &gt;&gt;&gt; metrics = service.get_metrics()</span>
-<span class="sd">            &gt;&gt;&gt; print(f&quot;Request rate: {metrics.get_total_request_rate():.1f} req/s&quot;)</span>
-<span class="sd">            &gt;&gt;&gt; print(f&quot;Queue depth: {metrics.get_avg_queue_depth():.1f}&quot;)</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">            &gt;&gt;&gt; print(f"Request rate: {metrics.get_total_request_rate():.1f} req/s")</span>
+<span class="sd">            &gt;&gt;&gt; print(f"Queue depth: {metrics.get_avg_queue_depth():.1f}")</span>
+<span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_update_service_metrics</span><span class="p">()</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_metrics</span>
 
     <span class="nd">@endpoint</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_metrics_summary</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Get a summary of key metrics for monitoring and debugging.</span>
 
 <span class="sd">        Provides a structured summary of service and replica metrics in a format</span>
@@ -1624,25 +1624,25 @@ document.write(`
 
 <span class="sd">        Example:</span>
 <span class="sd">            &gt;&gt;&gt; summary = service.get_metrics_summary()</span>
-<span class="sd">            &gt;&gt;&gt; print(f&quot;Healthy replicas: {summary[&#39;service&#39;][&#39;healthy_replicas&#39;]}&quot;)</span>
-<span class="sd">            &gt;&gt;&gt; for idx, metrics in summary[&#39;replicas&#39;].items():</span>
-<span class="sd">            ...     print(f&quot;Replica {idx}: {metrics[&#39;request_rate&#39;]:.1f} req/s&quot;)</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">            &gt;&gt;&gt; print(f"Healthy replicas: {summary['service']['healthy_replicas']}")</span>
+<span class="sd">            &gt;&gt;&gt; for idx, metrics in summary['replicas'].items():</span>
+<span class="sd">            ...     print(f"Replica {idx}: {metrics['request_rate']:.1f} req/s")</span>
+<span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_update_service_metrics</span><span class="p">()</span>
 
         <span class="n">summary</span> <span class="o">=</span> <span class="p">{</span>
-            <span class="s2">&quot;service&quot;</span><span class="p">:</span> <span class="p">{</span>
-                <span class="s2">&quot;total_sessions&quot;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">_metrics</span><span class="o">.</span><span class="n">total_sessions</span><span class="p">,</span>
-                <span class="s2">&quot;healthy_replicas&quot;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">_metrics</span><span class="o">.</span><span class="n">healthy_replicas</span><span class="p">,</span>
-                <span class="s2">&quot;total_replicas&quot;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">_metrics</span><span class="o">.</span><span class="n">total_replicas</span><span class="p">,</span>
-                <span class="s2">&quot;total_request_rate&quot;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">_metrics</span><span class="o">.</span><span class="n">get_total_request_rate</span><span class="p">(),</span>
-                <span class="s2">&quot;avg_queue_depth&quot;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">_metrics</span><span class="o">.</span><span class="n">get_avg_queue_depth</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_replicas</span><span class="p">),</span>
-                <span class="s2">&quot;avg_capacity_utilization&quot;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">_metrics</span><span class="o">.</span><span class="n">get_avg_capacity_utilization</span><span class="p">(</span>
+            <span class="s2">"service"</span><span class="p">:</span> <span class="p">{</span>
+                <span class="s2">"total_sessions"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">_metrics</span><span class="o">.</span><span class="n">total_sessions</span><span class="p">,</span>
+                <span class="s2">"healthy_replicas"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">_metrics</span><span class="o">.</span><span class="n">healthy_replicas</span><span class="p">,</span>
+                <span class="s2">"total_replicas"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">_metrics</span><span class="o">.</span><span class="n">total_replicas</span><span class="p">,</span>
+                <span class="s2">"total_request_rate"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">_metrics</span><span class="o">.</span><span class="n">get_total_request_rate</span><span class="p">(),</span>
+                <span class="s2">"avg_queue_depth"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">_metrics</span><span class="o">.</span><span class="n">get_avg_queue_depth</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_replicas</span><span class="p">),</span>
+                <span class="s2">"avg_capacity_utilization"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">_metrics</span><span class="o">.</span><span class="n">get_avg_capacity_utilization</span><span class="p">(</span>
                     <span class="bp">self</span><span class="o">.</span><span class="n">_replicas</span>
                 <span class="p">),</span>
-                <span class="s2">&quot;sessions_per_replica&quot;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">_metrics</span><span class="o">.</span><span class="n">get_sessions_per_replica</span><span class="p">(),</span>
+                <span class="s2">"sessions_per_replica"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">_metrics</span><span class="o">.</span><span class="n">get_sessions_per_replica</span><span class="p">(),</span>
             <span class="p">},</span>
-            <span class="s2">&quot;replicas&quot;</span><span class="p">:</span> <span class="p">{},</span>
+            <span class="s2">"replicas"</span><span class="p">:</span> <span class="p">{},</span>
         <span class="p">}</span>
 
         <span class="k">for</span> <span class="n">replica</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_replicas</span><span class="p">:</span>
@@ -1655,23 +1655,23 @@ document.write(`
                 <span class="k">if</span> <span class="n">replica_idx</span> <span class="o">==</span> <span class="n">replica</span><span class="o">.</span><span class="n">idx</span>
             <span class="p">)</span>
 
-            <span class="n">summary</span><span class="p">[</span><span class="s2">&quot;replicas&quot;</span><span class="p">][</span><span class="n">replica</span><span class="o">.</span><span class="n">idx</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
-                <span class="s2">&quot;total_requests&quot;</span><span class="p">:</span> <span class="n">metrics</span><span class="o">.</span><span class="n">total_requests</span><span class="p">,</span>
-                <span class="s2">&quot;successful_requests&quot;</span><span class="p">:</span> <span class="n">metrics</span><span class="o">.</span><span class="n">successful_requests</span><span class="p">,</span>
-                <span class="s2">&quot;failed_requests&quot;</span><span class="p">:</span> <span class="n">metrics</span><span class="o">.</span><span class="n">failed_requests</span><span class="p">,</span>
-                <span class="s2">&quot;request_rate&quot;</span><span class="p">:</span> <span class="n">metrics</span><span class="o">.</span><span class="n">get_request_rate</span><span class="p">(),</span>
-                <span class="s2">&quot;avg_latency&quot;</span><span class="p">:</span> <span class="n">metrics</span><span class="o">.</span><span class="n">get_avg_latency</span><span class="p">(),</span>
-                <span class="s2">&quot;active_requests&quot;</span><span class="p">:</span> <span class="n">replica</span><span class="o">.</span><span class="n">active_requests</span><span class="p">,</span>  <span class="c1"># Get from replica</span>
-                <span class="s2">&quot;queue_depth&quot;</span><span class="p">:</span> <span class="n">replica</span><span class="o">.</span><span class="n">qsize</span><span class="p">(),</span>
-                <span class="s2">&quot;assigned_sessions&quot;</span><span class="p">:</span> <span class="n">assigned_sessions</span><span class="p">,</span>  <span class="c1"># Calculate from session map</span>
-                <span class="s2">&quot;capacity_utilization&quot;</span><span class="p">:</span> <span class="n">replica</span><span class="o">.</span><span class="n">capacity_utilization</span><span class="p">,</span>  <span class="c1"># Get from replica</span>
+            <span class="n">summary</span><span class="p">[</span><span class="s2">"replicas"</span><span class="p">][</span><span class="n">replica</span><span class="o">.</span><span class="n">idx</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+                <span class="s2">"total_requests"</span><span class="p">:</span> <span class="n">metrics</span><span class="o">.</span><span class="n">total_requests</span><span class="p">,</span>
+                <span class="s2">"successful_requests"</span><span class="p">:</span> <span class="n">metrics</span><span class="o">.</span><span class="n">successful_requests</span><span class="p">,</span>
+                <span class="s2">"failed_requests"</span><span class="p">:</span> <span class="n">metrics</span><span class="o">.</span><span class="n">failed_requests</span><span class="p">,</span>
+                <span class="s2">"request_rate"</span><span class="p">:</span> <span class="n">metrics</span><span class="o">.</span><span class="n">get_request_rate</span><span class="p">(),</span>
+                <span class="s2">"avg_latency"</span><span class="p">:</span> <span class="n">metrics</span><span class="o">.</span><span class="n">get_avg_latency</span><span class="p">(),</span>
+                <span class="s2">"active_requests"</span><span class="p">:</span> <span class="n">replica</span><span class="o">.</span><span class="n">active_requests</span><span class="p">,</span>  <span class="c1"># Get from replica</span>
+                <span class="s2">"queue_depth"</span><span class="p">:</span> <span class="n">replica</span><span class="o">.</span><span class="n">qsize</span><span class="p">(),</span>
+                <span class="s2">"assigned_sessions"</span><span class="p">:</span> <span class="n">assigned_sessions</span><span class="p">,</span>  <span class="c1"># Calculate from session map</span>
+                <span class="s2">"capacity_utilization"</span><span class="p">:</span> <span class="n">replica</span><span class="o">.</span><span class="n">capacity_utilization</span><span class="p">,</span>  <span class="c1"># Get from replica</span>
             <span class="p">}</span>
 
         <span class="k">return</span> <span class="n">summary</span>
 
     <span class="nd">@endpoint</span>
     <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">terminate_session</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">sess_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Terminates an active session and cleans up associated resources.</span>
 
 <span class="sd">        Removes the session from active tracking, clears replica assignments,</span>
@@ -1685,8 +1685,8 @@ document.write(`
 <span class="sd">            &gt;&gt;&gt; session_id = await service.start_session()</span>
 <span class="sd">            &gt;&gt;&gt; # ... use session for requests ...</span>
 <span class="sd">            &gt;&gt;&gt; await service.terminate_session(session_id)</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;Terminating session </span><span class="si">%s</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">sess_id</span><span class="p">)</span>
+<span class="sd">        """</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">"Terminating session </span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span> <span class="n">sess_id</span><span class="p">)</span>
 
         <span class="c1"># Remove from active sessions</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_active_sessions</span> <span class="o">=</span> <span class="p">[</span>
@@ -1701,13 +1701,13 @@ document.write(`
         <span class="bp">self</span><span class="o">.</span><span class="n">_update_service_metrics</span><span class="p">()</span>
 
     <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">_health_loop</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">poll_rate_s</span><span class="p">:</span> <span class="nb">float</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Runs the health loop to monitor and recover replicas.</span>
+<span class="w">        </span><span class="sd">"""Runs the health loop to monitor and recover replicas.</span>
 
 <span class="sd">        This loop continuously checks the health of replicas and recovers</span>
 <span class="sd">        failed replicas by reinitializing their proc_meshes. It also</span>
 <span class="sd">        periodically updates service metrics to reflect the current state.</span>
 
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">while</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">_shutdown_requested</span><span class="p">:</span>
             <span class="c1"># Process any replicas that need recovery</span>
             <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">_recover_replicas</span><span class="p">()</span>
@@ -1720,7 +1720,7 @@ document.write(`
 
             <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="n">failed_replicas</span><span class="p">):</span>
                 <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span>
-                    <span class="s2">&quot;[HEALTH LOOP] Detected </span><span class="si">%d</span><span class="s2"> failed replicas: </span><span class="si">%s</span><span class="s2">&quot;</span><span class="p">,</span>
+                    <span class="s2">"[HEALTH LOOP] Detected </span><span class="si">%d</span><span class="s2"> failed replicas: </span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span>
                     <span class="nb">len</span><span class="p">(</span><span class="n">failed_replicas</span><span class="p">),</span>
                     <span class="n">pprint</span><span class="o">.</span><span class="n">pformat</span><span class="p">(</span><span class="n">failed_replicas</span><span class="p">),</span>
                 <span class="p">)</span>
@@ -1728,27 +1728,27 @@ document.write(`
 
             <span class="k">await</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="n">poll_rate_s</span><span class="p">)</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">_get_next_replica</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">&quot;Replica&quot;</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Get the next replica using round-robin selection.&quot;&quot;&quot;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_get_next_replica</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">"Replica"</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Get the next replica using round-robin selection."""</span>
         <span class="n">healthy_replicas</span> <span class="o">=</span> <span class="p">[</span><span class="n">r</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_replicas</span> <span class="k">if</span> <span class="n">r</span><span class="o">.</span><span class="n">healthy</span><span class="p">]</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">healthy_replicas</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;No healthy replicas available for load balancing&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">"No healthy replicas available for load balancing"</span><span class="p">)</span>
 
         <span class="c1"># Simple round-robin</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_next_replica_idx</span> <span class="o">=</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_next_replica_idx</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">%</span> <span class="nb">len</span><span class="p">(</span><span class="n">healthy_replicas</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">healthy_replicas</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">_next_replica_idx</span><span class="p">]</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">_get_least_loaded_replica</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">&quot;Replica&quot;</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Get the replica with the lowest load.&quot;&quot;&quot;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_get_least_loaded_replica</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">"Replica"</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Get the replica with the lowest load."""</span>
         <span class="n">healthy_replicas</span> <span class="o">=</span> <span class="p">[</span><span class="n">r</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_replicas</span> <span class="k">if</span> <span class="n">r</span><span class="o">.</span><span class="n">healthy</span><span class="p">]</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">healthy_replicas</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;No healthy replicas available for session assignment&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">"No healthy replicas available for session assignment"</span><span class="p">)</span>
 
-        <span class="c1"># Use the replica&#39;s current_load property</span>
+        <span class="c1"># Use the replica's current_load property</span>
         <span class="k">return</span> <span class="nb">min</span><span class="p">(</span><span class="n">healthy_replicas</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">replica</span><span class="p">:</span> <span class="n">replica</span><span class="o">.</span><span class="n">current_load</span><span class="p">)</span>
 
-    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">_get_replica</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">sess_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">&quot;Replica&quot;</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Get a replica for the given session ID.&quot;&quot;&quot;</span>
+    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">_get_replica</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">sess_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">"Replica"</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Get a replica for the given session ID."""</span>
         <span class="k">if</span> <span class="n">sess_id</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="c1"># No session, use round-robin load balancing</span>
             <span class="n">replica</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_next_replica</span><span class="p">()</span>
@@ -1767,12 +1767,12 @@ document.write(`
         <span class="c1"># New session, assign to least loaded replica</span>
         <span class="n">replica</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_least_loaded_replica</span><span class="p">()</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_session_replica_map</span><span class="p">[</span><span class="n">sess_id</span><span class="p">]</span> <span class="o">=</span> <span class="n">replica</span><span class="o">.</span><span class="n">idx</span>
-        <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;Assigning session </span><span class="si">%s</span><span class="s2"> to replica </span><span class="si">%d</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">sess_id</span><span class="p">,</span> <span class="n">replica</span><span class="o">.</span><span class="n">idx</span><span class="p">)</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">"Assigning session </span><span class="si">%s</span><span class="s2"> to replica </span><span class="si">%d</span><span class="s2">"</span><span class="p">,</span> <span class="n">sess_id</span><span class="p">,</span> <span class="n">replica</span><span class="o">.</span><span class="n">idx</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">replica</span>
 
     <span class="nd">@endpoint</span>
     <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">stop</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;Stopping service...&quot;</span><span class="p">)</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">"Stopping service..."</span><span class="p">)</span>
         <span class="c1"># Signal shutdown to health loop</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_shutdown_requested</span> <span class="o">=</span> <span class="kc">True</span>
 
@@ -1780,14 +1780,14 @@ document.write(`
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_health_task</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">try</span><span class="p">:</span>
                 <span class="k">await</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">wait_for</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_health_task</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="mf">5.0</span><span class="p">)</span>
-                <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Health loop stopped gracefully.&quot;</span><span class="p">)</span>
+                <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Health loop stopped gracefully."</span><span class="p">)</span>
             <span class="k">except</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">TimeoutError</span><span class="p">:</span>
-                <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s2">&quot;Health loop didn&#39;t stop gracefully, cancelling...&quot;</span><span class="p">)</span>
+                <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s2">"Health loop didn't stop gracefully, cancelling..."</span><span class="p">)</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">_health_task</span><span class="o">.</span><span class="n">cancel</span><span class="p">()</span>
                 <span class="k">try</span><span class="p">:</span>
                     <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">_health_task</span>
                 <span class="k">except</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">CancelledError</span><span class="p">:</span>
-                    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Health loop task cancelled.&quot;</span><span class="p">)</span>
+                    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Health loop task cancelled."</span><span class="p">)</span>
 
         <span class="c1"># Stop all replicas using their stop method</span>
         <span class="k">await</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">gather</span><span class="p">(</span>
@@ -1796,21 +1796,21 @@ document.write(`
         <span class="p">)</span>
 
     <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">_recover_replicas</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Recovers unhealthy queued replicas.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Recovers unhealthy queued replicas."""</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">_replicas_to_recover</span><span class="p">:</span>
             <span class="k">return</span>
 
         <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span>
-            <span class="s2">&quot;Recovering replicas: </span><span class="si">%s</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">pprint</span><span class="o">.</span><span class="n">pformat</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_replicas_to_recover</span><span class="p">)</span>
+            <span class="s2">"Recovering replicas: </span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span> <span class="n">pprint</span><span class="o">.</span><span class="n">pformat</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_replicas_to_recover</span><span class="p">)</span>
         <span class="p">)</span>
 
         <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">_recover</span><span class="p">(</span><span class="n">replica</span><span class="p">):</span>
-<span class="w">            </span><span class="sd">&quot;&quot;&quot;Recover a single replica.&quot;&quot;&quot;</span>
+<span class="w">            </span><span class="sd">"""Recover a single replica."""</span>
             <span class="k">try</span><span class="p">:</span>
                 <span class="k">await</span> <span class="n">replica</span><span class="o">.</span><span class="n">recover</span><span class="p">()</span>
-                <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;Successfully recovered replica </span><span class="si">%d</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">replica</span><span class="o">.</span><span class="n">idx</span><span class="p">)</span>
+                <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">"Successfully recovered replica </span><span class="si">%d</span><span class="s2">"</span><span class="p">,</span> <span class="n">replica</span><span class="o">.</span><span class="n">idx</span><span class="p">)</span>
             <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-                <span class="n">logger</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="s2">&quot;Failed to recover replica </span><span class="si">%d</span><span class="s2">: </span><span class="si">%s</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">replica</span><span class="o">.</span><span class="n">idx</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span>
+                <span class="n">logger</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="s2">"Failed to recover replica </span><span class="si">%d</span><span class="s2">: </span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span> <span class="n">replica</span><span class="o">.</span><span class="n">idx</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span>
                 <span class="n">replica</span><span class="o">.</span><span class="n">mark_failed</span><span class="p">()</span>
 
         <span class="n">recovery_tasks</span> <span class="o">=</span> <span class="p">[</span>
@@ -1822,7 +1822,7 @@ document.write(`
         <span class="bp">self</span><span class="o">.</span><span class="n">_replicas_to_recover</span><span class="o">.</span><span class="n">clear</span><span class="p">()</span>
 
     <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">_migrate_replica_workload</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">replica_to_remove</span><span class="p">:</span> <span class="n">Replica</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Migrates all workload from a replica that&#39;s being removed.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Migrates all workload from a replica that's being removed."""</span>
         <span class="c1"># Migrate queued requests</span>
         <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">_migrate_remaining_requests</span><span class="p">(</span><span class="n">replica_to_remove</span><span class="p">)</span>
 
@@ -1835,50 +1835,50 @@ document.write(`
 
         <span class="k">for</span> <span class="n">sess_id</span> <span class="ow">in</span> <span class="n">sessions_to_reassign</span><span class="p">:</span>
             <span class="k">del</span> <span class="bp">self</span><span class="o">.</span><span class="n">_session_replica_map</span><span class="p">[</span><span class="n">sess_id</span><span class="p">]</span>
-            <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;Session </span><span class="si">%s</span><span class="s2"> will be reassigned on next request&quot;</span><span class="p">,</span> <span class="n">sess_id</span><span class="p">)</span>
+            <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">"Session </span><span class="si">%s</span><span class="s2"> will be reassigned on next request"</span><span class="p">,</span> <span class="n">sess_id</span><span class="p">)</span>
 
     <span class="nd">@endpoint</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">_get_internal_state</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Gets comprehensive internal state for testing purposes.</span>
 
 <span class="sd">        This is intended for testing/debugging only, it should not</span>
 <span class="sd">        be relied upon in actual production code.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="c1"># Ensure metrics are up to date</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_update_service_metrics</span><span class="p">()</span>
 
         <span class="k">return</span> <span class="p">{</span>
             <span class="c1"># Session management state</span>
-            <span class="s2">&quot;session_replica_map&quot;</span><span class="p">:</span> <span class="nb">dict</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_session_replica_map</span><span class="p">),</span>  <span class="c1"># Copy for safety</span>
-            <span class="s2">&quot;active_sessions&quot;</span><span class="p">:</span> <span class="p">[</span><span class="n">s</span><span class="o">.</span><span class="n">session_id</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_active_sessions</span><span class="p">],</span>
-            <span class="s2">&quot;id_session_map&quot;</span><span class="p">:</span> <span class="nb">dict</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_id_session_map</span><span class="p">),</span>  <span class="c1"># Copy for safety</span>
+            <span class="s2">"session_replica_map"</span><span class="p">:</span> <span class="nb">dict</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_session_replica_map</span><span class="p">),</span>  <span class="c1"># Copy for safety</span>
+            <span class="s2">"active_sessions"</span><span class="p">:</span> <span class="p">[</span><span class="n">s</span><span class="o">.</span><span class="n">session_id</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_active_sessions</span><span class="p">],</span>
+            <span class="s2">"id_session_map"</span><span class="p">:</span> <span class="nb">dict</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_id_session_map</span><span class="p">),</span>  <span class="c1"># Copy for safety</span>
             <span class="c1"># Replica state</span>
-            <span class="s2">&quot;replicas&quot;</span><span class="p">:</span> <span class="p">[</span>
+            <span class="s2">"replicas"</span><span class="p">:</span> <span class="p">[</span>
                 <span class="p">{</span>
-                    <span class="s2">&quot;idx&quot;</span><span class="p">:</span> <span class="n">replica</span><span class="o">.</span><span class="n">idx</span><span class="p">,</span>
-                    <span class="s2">&quot;state&quot;</span><span class="p">:</span> <span class="n">replica</span><span class="o">.</span><span class="n">state</span><span class="o">.</span><span class="n">value</span><span class="p">,</span>
-                    <span class="s2">&quot;healthy&quot;</span><span class="p">:</span> <span class="n">replica</span><span class="o">.</span><span class="n">healthy</span><span class="p">,</span>
-                    <span class="s2">&quot;failed&quot;</span><span class="p">:</span> <span class="n">replica</span><span class="o">.</span><span class="n">failed</span><span class="p">,</span>
-                    <span class="s2">&quot;active_requests&quot;</span><span class="p">:</span> <span class="n">replica</span><span class="o">.</span><span class="n">active_requests</span><span class="p">,</span>
-                    <span class="s2">&quot;queue_size&quot;</span><span class="p">:</span> <span class="n">replica</span><span class="o">.</span><span class="n">request_queue</span><span class="o">.</span><span class="n">qsize</span><span class="p">(),</span>
-                    <span class="s2">&quot;capacity_utilization&quot;</span><span class="p">:</span> <span class="n">replica</span><span class="o">.</span><span class="n">capacity_utilization</span><span class="p">,</span>
+                    <span class="s2">"idx"</span><span class="p">:</span> <span class="n">replica</span><span class="o">.</span><span class="n">idx</span><span class="p">,</span>
+                    <span class="s2">"state"</span><span class="p">:</span> <span class="n">replica</span><span class="o">.</span><span class="n">state</span><span class="o">.</span><span class="n">value</span><span class="p">,</span>
+                    <span class="s2">"healthy"</span><span class="p">:</span> <span class="n">replica</span><span class="o">.</span><span class="n">healthy</span><span class="p">,</span>
+                    <span class="s2">"failed"</span><span class="p">:</span> <span class="n">replica</span><span class="o">.</span><span class="n">failed</span><span class="p">,</span>
+                    <span class="s2">"active_requests"</span><span class="p">:</span> <span class="n">replica</span><span class="o">.</span><span class="n">active_requests</span><span class="p">,</span>
+                    <span class="s2">"queue_size"</span><span class="p">:</span> <span class="n">replica</span><span class="o">.</span><span class="n">request_queue</span><span class="o">.</span><span class="n">qsize</span><span class="p">(),</span>
+                    <span class="s2">"capacity_utilization"</span><span class="p">:</span> <span class="n">replica</span><span class="o">.</span><span class="n">capacity_utilization</span><span class="p">,</span>
                 <span class="p">}</span>
                 <span class="k">for</span> <span class="n">replica</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_replicas</span>
             <span class="p">],</span>
             <span class="c1"># Load balancing state</span>
-            <span class="s2">&quot;next_replica_idx&quot;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">_next_replica_idx</span><span class="p">,</span>
+            <span class="s2">"next_replica_idx"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">_next_replica_idx</span><span class="p">,</span>
             <span class="c1"># Service-level state</span>
-            <span class="s2">&quot;total_replicas&quot;</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_replicas</span><span class="p">),</span>
-            <span class="s2">&quot;healthy_replica_count&quot;</span><span class="p">:</span> <span class="nb">sum</span><span class="p">(</span><span class="mi">1</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_replicas</span> <span class="k">if</span> <span class="n">r</span><span class="o">.</span><span class="n">healthy</span><span class="p">),</span>
-            <span class="s2">&quot;shutdown_requested&quot;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">_shutdown_requested</span><span class="p">,</span>
+            <span class="s2">"total_replicas"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_replicas</span><span class="p">),</span>
+            <span class="s2">"healthy_replica_count"</span><span class="p">:</span> <span class="nb">sum</span><span class="p">(</span><span class="mi">1</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_replicas</span> <span class="k">if</span> <span class="n">r</span><span class="o">.</span><span class="n">healthy</span><span class="p">),</span>
+            <span class="s2">"shutdown_requested"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">_shutdown_requested</span><span class="p">,</span>
             <span class="c1"># Metrics summary</span>
-            <span class="s2">&quot;total_sessions&quot;</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_active_sessions</span><span class="p">),</span>
-            <span class="s2">&quot;replica_count&quot;</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_replicas</span><span class="p">),</span>
+            <span class="s2">"total_sessions"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_active_sessions</span><span class="p">),</span>
+            <span class="s2">"replica_count"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_replicas</span><span class="p">),</span>
         <span class="p">}</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;Service(actor=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_actor_def</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">)&quot;</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">"Service(actor=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_actor_def</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">)"</span>
 </pre></div>
 
                 </article>

@@ -749,10 +749,10 @@ document.write(`
 <a class="viewcode-back" href="../../../api_model.html#forge.actors.reference_model.ReferenceModel">[docs]</a>
 <span class="nd">@dataclass</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">ReferenceModel</span><span class="p">(</span><span class="n">ForgeActor</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    A reference model actor for reinforcement learning (RL) training.</span>
 
-<span class="sd">    Based on TorchTitan&#39;s engine architecture, this actor provides a</span>
+<span class="sd">    Based on TorchTitan's engine architecture, this actor provides a</span>
 <span class="sd">    frozen model that only runs forward passes without gradient</span>
 <span class="sd">    computation. It is typically used to maintain algorithmic</span>
 <span class="sd">    consistency in policy optimization methods such as GRPO</span>
@@ -775,7 +775,7 @@ document.write(`
 <span class="sd">        comm (Comm): Communication backend configuration</span>
 <span class="sd">        training (Training): Training-related settings (dtype, garbage</span>
 <span class="sd">        collection, etc.)</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="c1"># Refer to titan JobConfig for enabling more ForgeEngine configuration</span>
     <span class="n">model</span><span class="p">:</span> <span class="n">Model</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="n">Model</span><span class="p">)</span>
@@ -792,7 +792,7 @@ document.write(`
     <span class="c1"># engine: ForgeEngine | None = None</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">__post_init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Initializes config types and env variables.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Initializes config types and env variables."""</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
 
         <span class="c1"># Instantiate dict fields</span>
@@ -802,7 +802,7 @@ document.write(`
                 <span class="nb">setattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">f</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">f</span><span class="o">.</span><span class="n">type</span><span class="p">(</span><span class="o">**</span><span class="n">attr</span><span class="p">))</span>
             <span class="k">elif</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">attr</span><span class="p">,</span> <span class="n">f</span><span class="o">.</span><span class="n">type</span><span class="p">):</span>
                 <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span>
-                    <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">f</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> should be a </span><span class="si">{</span><span class="n">f</span><span class="o">.</span><span class="n">type</span><span class="si">}</span><span class="s2"> type or a dict like object&quot;</span>
+                    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">f</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> should be a </span><span class="si">{</span><span class="n">f</span><span class="o">.</span><span class="n">type</span><span class="si">}</span><span class="s2"> type or a dict like object"</span>
                 <span class="p">)</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">step</span> <span class="o">=</span> <span class="mi">0</span>
@@ -814,16 +814,16 @@ document.write(`
             <span class="bp">self</span><span class="o">.</span><span class="n">compute_logprobs</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">compute_logprobs</span><span class="p">)</span>
 
         <span class="n">env</span> <span class="o">=</span> <span class="p">{</span>
-            <span class="s2">&quot;RANK&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">rank</span><span class="p">),</span>
-            <span class="s2">&quot;LOCAL_RANK&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">rank</span><span class="p">),</span>
-            <span class="s2">&quot;LOCAL_WORLD_SIZE&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">size</span><span class="p">),</span>
-            <span class="s2">&quot;GROUP_RANK&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">size</span><span class="p">),</span>
-            <span class="s2">&quot;GROUP_WORLD_SIZE&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">size</span><span class="p">),</span>
-            <span class="s2">&quot;ROLE_RANK&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">rank</span><span class="p">),</span>
-            <span class="s2">&quot;ROLE_WORLD_SIZE&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">size</span><span class="p">),</span>
-            <span class="s2">&quot;ROLE_NAME&quot;</span><span class="p">:</span> <span class="s2">&quot;rank&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;WORLD_SIZE&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">size</span><span class="p">),</span>
-            <span class="s2">&quot;PYTORCH_CUDA_ALLOC_CONF&quot;</span><span class="p">:</span> <span class="s2">&quot;expandable_segments:True&quot;</span><span class="p">,</span>
+            <span class="s2">"RANK"</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">rank</span><span class="p">),</span>
+            <span class="s2">"LOCAL_RANK"</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">rank</span><span class="p">),</span>
+            <span class="s2">"LOCAL_WORLD_SIZE"</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">size</span><span class="p">),</span>
+            <span class="s2">"GROUP_RANK"</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">size</span><span class="p">),</span>
+            <span class="s2">"GROUP_WORLD_SIZE"</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">size</span><span class="p">),</span>
+            <span class="s2">"ROLE_RANK"</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">rank</span><span class="p">),</span>
+            <span class="s2">"ROLE_WORLD_SIZE"</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">size</span><span class="p">),</span>
+            <span class="s2">"ROLE_NAME"</span><span class="p">:</span> <span class="s2">"rank"</span><span class="p">,</span>
+            <span class="s2">"WORLD_SIZE"</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">size</span><span class="p">),</span>
+            <span class="s2">"PYTORCH_CUDA_ALLOC_CONF"</span><span class="p">:</span> <span class="s2">"expandable_segments:True"</span><span class="p">,</span>
         <span class="p">}</span>
         <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">env</span><span class="p">)</span>
 
@@ -832,7 +832,7 @@ document.write(`
         <span class="n">engine_config</span> <span class="o">=</span> <span class="p">{</span><span class="n">f</span><span class="o">.</span><span class="n">name</span><span class="p">:</span> <span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">f</span><span class="o">.</span><span class="n">name</span><span class="p">)</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">fields</span><span class="p">(</span><span class="bp">self</span><span class="p">)}</span>
         <span class="n">engine_config</span> <span class="o">=</span> <span class="n">ForgeJobConfig</span><span class="p">(</span><span class="o">**</span><span class="n">engine_config</span><span class="p">)</span>
         <span class="n">engine_config</span><span class="o">.</span><span class="n">checkpoint</span><span class="o">.</span><span class="n">folder</span> <span class="o">=</span> <span class="p">(</span>
-            <span class="s2">&quot;&quot;</span>  <span class="c1"># hardcode to empty to force load from initial_load_path</span>
+            <span class="s2">""</span>  <span class="c1"># hardcode to empty to force load from initial_load_path</span>
         <span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">engine</span> <span class="o">=</span> <span class="n">ForgeEngine</span><span class="p">(</span><span class="n">engine_config</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">engine</span><span class="o">.</span><span class="n">checkpointer</span><span class="o">.</span><span class="n">load</span><span class="p">()</span>
@@ -843,7 +843,7 @@ document.write(`
     <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span> <span class="n">input_ids</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">,</span> <span class="n">return_logprobs</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Args:</span>
 <span class="sd">            input_ids (torch.Tensor): input token ids with shape [group_size, seq_len].</span>
 <span class="sd">            return_logprobs (bool): whether to return log probabilities instead of raw logits.</span>
@@ -854,20 +854,20 @@ document.write(`
 
 <span class="sd">            - When True: Returns log probabilities with shape [group_size, seq_len].</span>
 <span class="sd">              Prompt positions will have logprobs = 0.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="n">record_metric</span><span class="p">(</span><span class="s2">&quot;reference_perf/forward/count_forward_passes&quot;</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">Reduce</span><span class="o">.</span><span class="n">SUM</span><span class="p">)</span>
+<span class="sd">        """</span>
+        <span class="n">record_metric</span><span class="p">(</span><span class="s2">"reference_perf/forward/count_forward_passes"</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">Reduce</span><span class="o">.</span><span class="n">SUM</span><span class="p">)</span>
 
-        <span class="n">t</span> <span class="o">=</span> <span class="n">Tracer</span><span class="p">(</span><span class="s2">&quot;reference_perf/forward&quot;</span><span class="p">,</span> <span class="n">timer</span><span class="o">=</span><span class="s2">&quot;gpu&quot;</span><span class="p">,</span> <span class="n">track_memory</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="n">t</span> <span class="o">=</span> <span class="n">Tracer</span><span class="p">(</span><span class="s2">"reference_perf/forward"</span><span class="p">,</span> <span class="n">timer</span><span class="o">=</span><span class="s2">"gpu"</span><span class="p">,</span> <span class="n">track_memory</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
         <span class="n">t</span><span class="o">.</span><span class="n">start</span><span class="p">()</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">engine</span><span class="o">.</span><span class="n">gc_handler</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">step</span><span class="p">)</span>
 
         <span class="n">model_parts</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">engine</span><span class="o">.</span><span class="n">model_parts</span>
         <span class="n">parallel_dims</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">engine</span><span class="o">.</span><span class="n">parallel_dims</span>
-        <span class="n">input_ids</span> <span class="o">=</span> <span class="n">input_ids</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="s2">&quot;cuda&quot;</span><span class="p">)</span>
+        <span class="n">input_ids</span> <span class="o">=</span> <span class="n">input_ids</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="s2">"cuda"</span><span class="p">)</span>
 
         <span class="c1"># optional_context_parallel_ctx = (</span>
         <span class="c1">#     dist_utils.create_context_parallel_ctx(</span>
-        <span class="c1">#         cp_mesh=parallel_dims.world_mesh[&quot;cp&quot;],</span>
+        <span class="c1">#         cp_mesh=parallel_dims.world_mesh["cp"],</span>
         <span class="c1">#         cp_buffers=[inputs, labels] + [m.freqs_cis for m in model_parts],</span>
         <span class="c1">#         cp_seq_dims=[1, 1] + [0 for _ in model_parts],</span>
         <span class="c1">#         cp_no_restore_buffers={inputs, labels},</span>
@@ -878,7 +878,7 @@ document.write(`
         <span class="c1"># )</span>
         <span class="n">optional_context_parallel_ctx</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">engine</span><span class="o">.</span><span class="n">parallel_dims</span><span class="o">.</span><span class="n">pp_enabled</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span><span class="s2">&quot;PP not implemented yet&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span><span class="s2">"PP not implemented yet"</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="c1"># (jackkhuu) Not sure if either context are needed for inference here</span>
             <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">engine</span><span class="o">.</span><span class="n">train_context</span><span class="p">(</span><span class="n">optional_context_parallel_ctx</span><span class="p">):</span>

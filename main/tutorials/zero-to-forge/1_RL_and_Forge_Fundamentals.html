@@ -793,10 +793,10 @@ document.write(`
 
 <span class="k">def</span><span class="w"> </span><span class="nf">conceptual_rl_step</span><span class="p">():</span>
     <span class="c1"># 1. Get a math problem</span>
-    <span class="n">question</span> <span class="o">=</span> <span class="n">dataset</span><span class="o">.</span><span class="n">sample</span><span class="p">()</span>  <span class="c1"># &quot;What is 2+2?&quot;</span>
+    <span class="n">question</span> <span class="o">=</span> <span class="n">dataset</span><span class="o">.</span><span class="n">sample</span><span class="p">()</span>  <span class="c1"># "What is 2+2?"</span>
 
     <span class="c1"># 2. Student generates answer</span>
-    <span class="n">answer</span> <span class="o">=</span> <span class="n">generator</span><span class="o">.</span><span class="n">generate</span><span class="p">(</span><span class="n">question</span><span class="p">)</span>  <span class="c1"># &quot;The answer is 4&quot;</span>
+    <span class="n">answer</span> <span class="o">=</span> <span class="n">generator</span><span class="o">.</span><span class="n">generate</span><span class="p">(</span><span class="n">question</span><span class="p">)</span>  <span class="c1"># "The answer is 4"</span>
 
     <span class="c1"># 3. Teacher grades it</span>
     <span class="n">score</span> <span class="o">=</span> <span class="n">reward_model</span><span class="o">.</span><span class="n">evaluate</span><span class="p">(</span><span class="n">question</span><span class="p">,</span> <span class="n">answer</span><span class="p">)</span>  <span class="c1"># 0.95</span>
@@ -861,35 +861,35 @@ document.write(`
 
 <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">conceptual_forge_rl_step</span><span class="p">(</span><span class="n">services</span><span class="p">,</span> <span class="n">step</span><span class="p">):</span>
     <span class="c1"># 1. Get a math problem - Using actual DatasetActor API</span>
-    <span class="n">sample</span> <span class="o">=</span> <span class="k">await</span> <span class="n">services</span><span class="p">[</span><span class="s1">&#39;dataloader&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">sample</span><span class="o">.</span><span class="n">call_one</span><span class="p">()</span>
-    <span class="n">question</span><span class="p">,</span> <span class="n">target</span> <span class="o">=</span> <span class="n">sample</span><span class="p">[</span><span class="s2">&quot;request&quot;</span><span class="p">],</span> <span class="n">sample</span><span class="p">[</span><span class="s2">&quot;target&quot;</span><span class="p">]</span>
+    <span class="n">sample</span> <span class="o">=</span> <span class="k">await</span> <span class="n">services</span><span class="p">[</span><span class="s1">'dataloader'</span><span class="p">]</span><span class="o">.</span><span class="n">sample</span><span class="o">.</span><span class="n">call_one</span><span class="p">()</span>
+    <span class="n">question</span><span class="p">,</span> <span class="n">target</span> <span class="o">=</span> <span class="n">sample</span><span class="p">[</span><span class="s2">"request"</span><span class="p">],</span> <span class="n">sample</span><span class="p">[</span><span class="s2">"target"</span><span class="p">]</span>
 
     <span class="c1"># 2. Student generates answer - Using actual Policy API</span>
-    <span class="n">responses</span> <span class="o">=</span> <span class="k">await</span> <span class="n">services</span><span class="p">[</span><span class="s1">&#39;policy&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">generate</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="n">prompt</span><span class="o">=</span><span class="n">question</span><span class="p">)</span>
+    <span class="n">responses</span> <span class="o">=</span> <span class="k">await</span> <span class="n">services</span><span class="p">[</span><span class="s1">'policy'</span><span class="p">]</span><span class="o">.</span><span class="n">generate</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="n">prompt</span><span class="o">=</span><span class="n">question</span><span class="p">)</span>
     <span class="n">answer</span> <span class="o">=</span> <span class="n">responses</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">text</span>
 
     <span class="c1"># 3. Teacher grades it - Using actual RewardActor API</span>
-    <span class="n">score</span> <span class="o">=</span> <span class="k">await</span> <span class="n">services</span><span class="p">[</span><span class="s1">&#39;reward_actor&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">evaluate_response</span><span class="o">.</span><span class="n">route</span><span class="p">(</span>
+    <span class="n">score</span> <span class="o">=</span> <span class="k">await</span> <span class="n">services</span><span class="p">[</span><span class="s1">'reward_actor'</span><span class="p">]</span><span class="o">.</span><span class="n">evaluate_response</span><span class="o">.</span><span class="n">route</span><span class="p">(</span>
         <span class="n">prompt</span><span class="o">=</span><span class="n">question</span><span class="p">,</span> <span class="n">response</span><span class="o">=</span><span class="n">answer</span><span class="p">,</span> <span class="n">target</span><span class="o">=</span><span class="n">target</span>
     <span class="p">)</span>
 
     <span class="c1"># 4. Compare to baseline - Using actual ReferenceModel API</span>
     <span class="c1"># Note: ReferenceModel.forward requires input_ids, max_req_tokens, return_logprobs</span>
-    <span class="n">ref_logprobs</span> <span class="o">=</span> <span class="k">await</span> <span class="n">services</span><span class="p">[</span><span class="s1">&#39;ref_model&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">forward</span><span class="o">.</span><span class="n">route</span><span class="p">(</span>
+    <span class="n">ref_logprobs</span> <span class="o">=</span> <span class="k">await</span> <span class="n">services</span><span class="p">[</span><span class="s1">'ref_model'</span><span class="p">]</span><span class="o">.</span><span class="n">forward</span><span class="o">.</span><span class="n">route</span><span class="p">(</span>
         <span class="n">input_ids</span><span class="p">,</span> <span class="n">max_req_tokens</span><span class="p">,</span> <span class="n">return_logprobs</span><span class="o">=</span><span class="kc">True</span>
     <span class="p">)</span>
 
     <span class="c1"># 5. Store experience - Using actual Episode structure from apps/grpo/main.py</span>
     <span class="n">episode</span> <span class="o">=</span> <span class="n">create_episode_from_response</span><span class="p">(</span><span class="n">responses</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">score</span><span class="p">,</span> <span class="n">ref_logprobs</span><span class="p">,</span> <span class="n">step</span><span class="p">)</span>
-    <span class="k">await</span> <span class="n">services</span><span class="p">[</span><span class="s1">&#39;replay_buffer&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">add</span><span class="o">.</span><span class="n">call_one</span><span class="p">(</span><span class="n">episode</span><span class="p">)</span>
+    <span class="k">await</span> <span class="n">services</span><span class="p">[</span><span class="s1">'replay_buffer'</span><span class="p">]</span><span class="o">.</span><span class="n">add</span><span class="o">.</span><span class="n">call_one</span><span class="p">(</span><span class="n">episode</span><span class="p">)</span>
 
     <span class="c1"># 6. Improve student - Using actual training pattern</span>
-    <span class="n">batch</span> <span class="o">=</span> <span class="k">await</span> <span class="n">services</span><span class="p">[</span><span class="s1">&#39;replay_buffer&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">sample</span><span class="o">.</span><span class="n">call_one</span><span class="p">(</span>
+    <span class="n">batch</span> <span class="o">=</span> <span class="k">await</span> <span class="n">services</span><span class="p">[</span><span class="s1">'replay_buffer'</span><span class="p">]</span><span class="o">.</span><span class="n">sample</span><span class="o">.</span><span class="n">call_one</span><span class="p">(</span>
         <span class="n">curr_policy_version</span><span class="o">=</span><span class="n">step</span>
     <span class="p">)</span>
     <span class="k">if</span> <span class="n">batch</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">inputs</span><span class="p">,</span> <span class="n">targets</span> <span class="o">=</span> <span class="n">batch</span>
-        <span class="n">loss</span> <span class="o">=</span> <span class="k">await</span> <span class="n">services</span><span class="p">[</span><span class="s1">&#39;trainer&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">train_step</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="n">inputs</span><span class="p">,</span> <span class="n">targets</span><span class="p">)</span>
+        <span class="n">loss</span> <span class="o">=</span> <span class="k">await</span> <span class="n">services</span><span class="p">[</span><span class="s1">'trainer'</span><span class="p">]</span><span class="o">.</span><span class="n">train_step</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="n">inputs</span><span class="p">,</span> <span class="n">targets</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">loss</span>
 </pre></div>
 </div>
@@ -1002,41 +1002,41 @@ document.write(`
 <li><p><code class="docutils literal notranslate"><span class="pre">.fanout()</span></code> - Send request to ALL replicas in a service</p></li>
 </ul>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">real_rl_training_step</span><span class="p">(</span><span class="n">services</span><span class="p">,</span> <span class="n">step</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Single RL step using verified TorchForge APIs&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Single RL step using verified TorchForge APIs"""</span>
 
     <span class="c1"># 1. Environment interaction - Using actual DatasetActor API</span>
-    <span class="n">sample</span> <span class="o">=</span> <span class="k">await</span> <span class="n">services</span><span class="p">[</span><span class="s1">&#39;dataloader&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">sample</span><span class="o">.</span><span class="n">call_one</span><span class="p">()</span>
-    <span class="n">prompt</span><span class="p">,</span> <span class="n">target</span> <span class="o">=</span> <span class="n">sample</span><span class="p">[</span><span class="s2">&quot;request&quot;</span><span class="p">],</span> <span class="n">sample</span><span class="p">[</span><span class="s2">&quot;target&quot;</span><span class="p">]</span>
+    <span class="n">sample</span> <span class="o">=</span> <span class="k">await</span> <span class="n">services</span><span class="p">[</span><span class="s1">'dataloader'</span><span class="p">]</span><span class="o">.</span><span class="n">sample</span><span class="o">.</span><span class="n">call_one</span><span class="p">()</span>
+    <span class="n">prompt</span><span class="p">,</span> <span class="n">target</span> <span class="o">=</span> <span class="n">sample</span><span class="p">[</span><span class="s2">"request"</span><span class="p">],</span> <span class="n">sample</span><span class="p">[</span><span class="s2">"target"</span><span class="p">]</span>
 
-    <span class="n">responses</span> <span class="o">=</span> <span class="k">await</span> <span class="n">services</span><span class="p">[</span><span class="s1">&#39;policy&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">generate</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="n">prompt</span><span class="p">)</span>
+    <span class="n">responses</span> <span class="o">=</span> <span class="k">await</span> <span class="n">services</span><span class="p">[</span><span class="s1">'policy'</span><span class="p">]</span><span class="o">.</span><span class="n">generate</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="n">prompt</span><span class="p">)</span>
 
     <span class="c1"># 2. Reward computation - Using actual RewardActor API</span>
-    <span class="n">score</span> <span class="o">=</span> <span class="k">await</span> <span class="n">services</span><span class="p">[</span><span class="s1">&#39;reward_actor&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">evaluate_response</span><span class="o">.</span><span class="n">route</span><span class="p">(</span>
+    <span class="n">score</span> <span class="o">=</span> <span class="k">await</span> <span class="n">services</span><span class="p">[</span><span class="s1">'reward_actor'</span><span class="p">]</span><span class="o">.</span><span class="n">evaluate_response</span><span class="o">.</span><span class="n">route</span><span class="p">(</span>
         <span class="n">prompt</span><span class="o">=</span><span class="n">prompt</span><span class="p">,</span> <span class="n">response</span><span class="o">=</span><span class="n">responses</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">text</span><span class="p">,</span> <span class="n">target</span><span class="o">=</span><span class="n">target</span>
     <span class="p">)</span>
 
     <span class="c1"># 3. Get reference logprobs - Using actual ReferenceModel API</span>
     <span class="c1"># Note: ReferenceModel requires full input_ids tensor, not just tokens</span>
     <span class="n">input_ids</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">cat</span><span class="p">([</span><span class="n">responses</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">prompt_ids</span><span class="p">,</span> <span class="n">responses</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">token_ids</span><span class="p">])</span>
-    <span class="n">ref_logprobs</span> <span class="o">=</span> <span class="k">await</span> <span class="n">services</span><span class="p">[</span><span class="s1">&#39;ref_model&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">forward</span><span class="o">.</span><span class="n">route</span><span class="p">(</span>
+    <span class="n">ref_logprobs</span> <span class="o">=</span> <span class="k">await</span> <span class="n">services</span><span class="p">[</span><span class="s1">'ref_model'</span><span class="p">]</span><span class="o">.</span><span class="n">forward</span><span class="o">.</span><span class="n">route</span><span class="p">(</span>
         <span class="n">input_ids</span><span class="o">.</span><span class="n">unsqueeze</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">max_req_tokens</span><span class="o">=</span><span class="mi">512</span><span class="p">,</span> <span class="n">return_logprobs</span><span class="o">=</span><span class="kc">True</span>
     <span class="p">)</span>
 
     <span class="c1"># 4. Experience storage - Using actual Episode pattern from GRPO</span>
     <span class="n">episode</span> <span class="o">=</span> <span class="n">create_episode_from_response</span><span class="p">(</span><span class="n">responses</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">score</span><span class="p">,</span> <span class="n">ref_logprobs</span><span class="p">,</span> <span class="n">step</span><span class="p">)</span>
-    <span class="k">await</span> <span class="n">services</span><span class="p">[</span><span class="s1">&#39;replay_buffer&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">add</span><span class="o">.</span><span class="n">call_one</span><span class="p">(</span><span class="n">episode</span><span class="p">)</span>
+    <span class="k">await</span> <span class="n">services</span><span class="p">[</span><span class="s1">'replay_buffer'</span><span class="p">]</span><span class="o">.</span><span class="n">add</span><span class="o">.</span><span class="n">call_one</span><span class="p">(</span><span class="n">episode</span><span class="p">)</span>
 
     <span class="c1"># 5. Learning - Using actual trainer pattern</span>
-    <span class="n">batch</span> <span class="o">=</span> <span class="k">await</span> <span class="n">services</span><span class="p">[</span><span class="s1">&#39;replay_buffer&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">sample</span><span class="o">.</span><span class="n">call_one</span><span class="p">(</span>
+    <span class="n">batch</span> <span class="o">=</span> <span class="k">await</span> <span class="n">services</span><span class="p">[</span><span class="s1">'replay_buffer'</span><span class="p">]</span><span class="o">.</span><span class="n">sample</span><span class="o">.</span><span class="n">call_one</span><span class="p">(</span>
         <span class="n">curr_policy_version</span><span class="o">=</span><span class="n">step</span>
     <span class="p">)</span>
     <span class="k">if</span> <span class="n">batch</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">inputs</span><span class="p">,</span> <span class="n">targets</span> <span class="o">=</span> <span class="n">batch</span>  <span class="c1"># GRPO returns (inputs, targets) tuple</span>
-        <span class="n">loss</span> <span class="o">=</span> <span class="k">await</span> <span class="n">services</span><span class="p">[</span><span class="s1">&#39;trainer&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">train_step</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="n">inputs</span><span class="p">,</span> <span class="n">targets</span><span class="p">)</span>
+        <span class="n">loss</span> <span class="o">=</span> <span class="k">await</span> <span class="n">services</span><span class="p">[</span><span class="s1">'trainer'</span><span class="p">]</span><span class="o">.</span><span class="n">train_step</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="n">inputs</span><span class="p">,</span> <span class="n">targets</span><span class="p">)</span>
 
         <span class="c1"># 6. Policy synchronization - Using actual weight update pattern</span>
-        <span class="k">await</span> <span class="n">services</span><span class="p">[</span><span class="s1">&#39;trainer&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">push_weights</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="n">step</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
-        <span class="k">await</span> <span class="n">services</span><span class="p">[</span><span class="s1">&#39;policy&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">update_weights</span><span class="o">.</span><span class="n">fanout</span><span class="p">(</span><span class="n">step</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+        <span class="k">await</span> <span class="n">services</span><span class="p">[</span><span class="s1">'trainer'</span><span class="p">]</span><span class="o">.</span><span class="n">push_weights</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="n">step</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+        <span class="k">await</span> <span class="n">services</span><span class="p">[</span><span class="s1">'policy'</span><span class="p">]</span><span class="o">.</span><span class="n">update_weights</span><span class="o">.</span><span class="n">fanout</span><span class="p">(</span><span class="n">step</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
 
         <span class="k">return</span> <span class="n">loss</span>
 </pre></div>
@@ -1072,7 +1072,7 @@ document.write(`
 <span class="kn">import</span><span class="w"> </span><span class="nn">asyncio</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
 
-<span class="n">model</span> <span class="o">=</span> <span class="s2">&quot;Qwen/Qwen3-1.7B&quot;</span>
+<span class="n">model</span> <span class="o">=</span> <span class="s2">"Qwen/Qwen3-1.7B"</span>
 <span class="n">group_size</span> <span class="o">=</span> <span class="mi">1</span>
 
 <span class="p">(</span>
@@ -1086,33 +1086,33 @@ document.write(`
 <span class="p">)</span> <span class="o">=</span> <span class="k">await</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">gather</span><span class="p">(</span>
         <span class="c1"># Dataset actor (CPU)</span>
         <span class="n">DatasetActor</span><span class="o">.</span><span class="n">options</span><span class="p">(</span><span class="n">procs</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">as_actor</span><span class="p">(</span>
-            <span class="n">path</span><span class="o">=</span><span class="s2">&quot;openai/gsm8k&quot;</span><span class="p">,</span>
-            <span class="n">revision</span><span class="o">=</span><span class="s2">&quot;main&quot;</span><span class="p">,</span>
-            <span class="n">data_split</span><span class="o">=</span><span class="s2">&quot;train&quot;</span><span class="p">,</span>
+            <span class="n">path</span><span class="o">=</span><span class="s2">"openai/gsm8k"</span><span class="p">,</span>
+            <span class="n">revision</span><span class="o">=</span><span class="s2">"main"</span><span class="p">,</span>
+            <span class="n">data_split</span><span class="o">=</span><span class="s2">"train"</span><span class="p">,</span>
             <span class="n">streaming</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
             <span class="n">model</span><span class="o">=</span><span class="n">model</span><span class="p">,</span>
         <span class="p">),</span>
         <span class="c1"># Policy service with GPU</span>
         <span class="n">Generator</span><span class="o">.</span><span class="n">options</span><span class="p">(</span><span class="n">procs</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">with_gpus</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">num_replicas</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">as_service</span><span class="p">(</span>
             <span class="n">engine_config</span><span class="o">=</span><span class="p">{</span>
-                <span class="s2">&quot;model&quot;</span><span class="p">:</span> <span class="n">model</span><span class="p">,</span>
-                <span class="s2">&quot;tensor_parallel_size&quot;</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span>
-                <span class="s2">&quot;pipeline_parallel_size&quot;</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span>
-                <span class="s2">&quot;enforce_eager&quot;</span><span class="p">:</span> <span class="kc">False</span>
+                <span class="s2">"model"</span><span class="p">:</span> <span class="n">model</span><span class="p">,</span>
+                <span class="s2">"tensor_parallel_size"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span>
+                <span class="s2">"pipeline_parallel_size"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span>
+                <span class="s2">"enforce_eager"</span><span class="p">:</span> <span class="kc">False</span>
             <span class="p">},</span>
             <span class="n">sampling_config</span><span class="o">=</span><span class="p">{</span>
-                <span class="s2">&quot;n&quot;</span><span class="p">:</span> <span class="n">group_size</span><span class="p">,</span>
-                <span class="s2">&quot;max_tokens&quot;</span><span class="p">:</span> <span class="mi">16</span><span class="p">,</span>
-                <span class="s2">&quot;temperature&quot;</span><span class="p">:</span> <span class="mf">1.0</span><span class="p">,</span>
-                <span class="s2">&quot;top_p&quot;</span><span class="p">:</span> <span class="mf">1.0</span>
+                <span class="s2">"n"</span><span class="p">:</span> <span class="n">group_size</span><span class="p">,</span>
+                <span class="s2">"max_tokens"</span><span class="p">:</span> <span class="mi">16</span><span class="p">,</span>
+                <span class="s2">"temperature"</span><span class="p">:</span> <span class="mf">1.0</span><span class="p">,</span>
+                <span class="s2">"top_p"</span><span class="p">:</span> <span class="mf">1.0</span>
             <span class="p">}</span>
         <span class="p">),</span>
         <span class="c1"># Trainer actor with GPU</span>
         <span class="n">TitanTrainer</span><span class="o">.</span><span class="n">options</span><span class="p">(</span><span class="n">procs</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">with_gpus</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">as_actor</span><span class="p">(</span>
             <span class="c1"># Trainer config would come from YAML in real usage</span>
-            <span class="n">model</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;qwen3&quot;</span><span class="p">,</span> <span class="s2">&quot;flavor&quot;</span><span class="p">:</span> <span class="s2">&quot;1.7B&quot;</span><span class="p">,</span> <span class="s2">&quot;hf_assets_path&quot;</span><span class="p">:</span> <span class="sa">f</span><span class="s2">&quot;hf://</span><span class="si">{</span><span class="n">model</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">},</span>
-            <span class="n">optimizer</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;AdamW&quot;</span><span class="p">,</span> <span class="s2">&quot;lr&quot;</span><span class="p">:</span> <span class="mf">1e-5</span><span class="p">},</span>
-            <span class="n">training</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;local_batch_size&quot;</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="s2">&quot;seq_len&quot;</span><span class="p">:</span> <span class="mi">2048</span><span class="p">}</span>
+            <span class="n">model</span><span class="o">=</span><span class="p">{</span><span class="s2">"name"</span><span class="p">:</span> <span class="s2">"qwen3"</span><span class="p">,</span> <span class="s2">"flavor"</span><span class="p">:</span> <span class="s2">"1.7B"</span><span class="p">,</span> <span class="s2">"hf_assets_path"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"hf://</span><span class="si">{</span><span class="n">model</span><span class="si">}</span><span class="s2">"</span><span class="p">},</span>
+            <span class="n">optimizer</span><span class="o">=</span><span class="p">{</span><span class="s2">"name"</span><span class="p">:</span> <span class="s2">"AdamW"</span><span class="p">,</span> <span class="s2">"lr"</span><span class="p">:</span> <span class="mf">1e-5</span><span class="p">},</span>
+            <span class="n">training</span><span class="o">=</span><span class="p">{</span><span class="s2">"local_batch_size"</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="s2">"seq_len"</span><span class="p">:</span> <span class="mi">2048</span><span class="p">}</span>
         <span class="p">),</span>
         <span class="c1"># Replay buffer (CPU)</span>
         <span class="n">ReplayBuffer</span><span class="o">.</span><span class="n">options</span><span class="p">(</span><span class="n">procs</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">as_actor</span><span class="p">(</span>
@@ -1124,8 +1124,8 @@ document.write(`
         <span class="n">ComputeAdvantages</span><span class="o">.</span><span class="n">options</span><span class="p">(</span><span class="n">procs</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">as_actor</span><span class="p">(),</span>
         <span class="c1"># Reference model with GPU</span>
         <span class="n">ReferenceModel</span><span class="o">.</span><span class="n">options</span><span class="p">(</span><span class="n">procs</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">with_gpus</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">as_actor</span><span class="p">(</span>
-            <span class="n">model</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;qwen3&quot;</span><span class="p">,</span> <span class="s2">&quot;flavor&quot;</span><span class="p">:</span> <span class="s2">&quot;1.7B&quot;</span><span class="p">,</span> <span class="s2">&quot;hf_assets_path&quot;</span><span class="p">:</span> <span class="sa">f</span><span class="s2">&quot;hf://</span><span class="si">{</span><span class="n">model</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">},</span>
-            <span class="n">training</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;dtype&quot;</span><span class="p">:</span> <span class="s2">&quot;bfloat16&quot;</span><span class="p">}</span>
+            <span class="n">model</span><span class="o">=</span><span class="p">{</span><span class="s2">"name"</span><span class="p">:</span> <span class="s2">"qwen3"</span><span class="p">,</span> <span class="s2">"flavor"</span><span class="p">:</span> <span class="s2">"1.7B"</span><span class="p">,</span> <span class="s2">"hf_assets_path"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"hf://</span><span class="si">{</span><span class="n">model</span><span class="si">}</span><span class="s2">"</span><span class="p">},</span>
+            <span class="n">training</span><span class="o">=</span><span class="p">{</span><span class="s2">"dtype"</span><span class="p">:</span> <span class="s2">"bfloat16"</span><span class="p">}</span>
         <span class="p">),</span>
         <span class="c1"># Reward actor (CPU)</span>
         <span class="n">RewardActor</span><span class="o">.</span><span class="n">options</span><span class="p">(</span><span class="n">procs</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">num_replicas</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">as_service</span><span class="p">(</span>

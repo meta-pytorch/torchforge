@@ -736,56 +736,56 @@ document.write(`
 
 <span class="n">logger</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="vm">__name__</span><span class="p">)</span>
 <span class="n">logger</span><span class="o">.</span><span class="n">setLevel</span><span class="p">(</span><span class="n">logging</span><span class="o">.</span><span class="n">DEBUG</span><span class="p">)</span>
-<span class="n">T</span> <span class="o">=</span> <span class="n">TypeVar</span><span class="p">(</span><span class="s2">&quot;T&quot;</span><span class="p">,</span> <span class="n">bound</span><span class="o">=</span><span class="s2">&quot;ForgeActor&quot;</span><span class="p">)</span>
+<span class="n">T</span> <span class="o">=</span> <span class="n">TypeVar</span><span class="p">(</span><span class="s2">"T"</span><span class="p">,</span> <span class="n">bound</span><span class="o">=</span><span class="s2">"ForgeActor"</span><span class="p">)</span>
 
 
 <div class="viewcode-block" id="ForgeActor">
 <a class="viewcode-back" href="../../../api_actors.html#forge.controller.actor.ForgeActor">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">ForgeActor</span><span class="p">(</span><span class="n">Actor</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Base class for Forge actors with configurable resource attributes.</span>
 
 <span class="sd">    The initialization sets up logging configuration with rank/size information and</span>
-<span class="sd">    initializes the actor&#39;s process mesh reference. The rank and size are automatically</span>
+<span class="sd">    initializes the actor's process mesh reference. The rank and size are automatically</span>
 <span class="sd">    determined from the current execution context.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        *args: Variable length argument list passed to the parent Actor class.</span>
 <span class="sd">        **kwargs: Arbitrary keyword arguments passed to the parent Actor class.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="n">procs</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Number of processes to use for this actor. Defaults to 1.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Number of processes to use for this actor. Defaults to 1."""</span>
 
     <span class="n">hosts</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Number of hosts to distribute the actor across. If None, uses as many</span>
-<span class="sd">    hosts as needed to accommodate the requested processes. Defaults to None.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Number of hosts to distribute the actor across. If None, uses as many</span>
+<span class="sd">    hosts as needed to accommodate the requested processes. Defaults to None."""</span>
 
     <span class="n">with_gpus</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Whether to allocate GPU resources for this actor. Defaults to False.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Whether to allocate GPU resources for this actor. Defaults to False."""</span>
 
     <span class="n">num_replicas</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Number of replicas to create when spawning as a service.</span>
-<span class="sd">    Only applies when using as_service(). Defaults to 1.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Number of replicas to create when spawning as a service.</span>
+<span class="sd">    Only applies when using as_service(). Defaults to 1."""</span>
 
     <span class="n">mesh_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Optional name for the process mesh used by this actor.</span>
-<span class="sd">    If None, a default name will be generated. Defaults to None.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Optional name for the process mesh used by this actor.</span>
+<span class="sd">    If None, a default name will be generated. Defaults to None."""</span>
 
     <span class="n">_extra_config</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
-        <span class="k">if</span> <span class="ow">not</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">&quot;_rank&quot;</span><span class="p">):</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"_rank"</span><span class="p">):</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_rank</span> <span class="o">=</span> <span class="n">current_rank</span><span class="p">()</span><span class="o">.</span><span class="n">rank</span>
-        <span class="k">if</span> <span class="ow">not</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">&quot;_size&quot;</span><span class="p">):</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"_size"</span><span class="p">):</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_size</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">prod</span><span class="p">(</span><span class="n">current_size</span><span class="p">()</span><span class="o">.</span><span class="n">values</span><span class="p">())</span>
 
         <span class="c1"># Custom formatter that includes rank/size info with blue prefix</span>
-        <span class="n">BLUE</span> <span class="o">=</span> <span class="s2">&quot;</span><span class="se">\033</span><span class="s2">[34m&quot;</span>
-        <span class="n">RESET</span> <span class="o">=</span> <span class="s2">&quot;</span><span class="se">\033</span><span class="s2">[0m&quot;</span>
+        <span class="n">BLUE</span> <span class="o">=</span> <span class="s2">"</span><span class="se">\033</span><span class="s2">[34m"</span>
+        <span class="n">RESET</span> <span class="o">=</span> <span class="s2">"</span><span class="se">\033</span><span class="s2">[0m"</span>
         <span class="n">formatter</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">Formatter</span><span class="p">(</span>
-            <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">BLUE</span><span class="si">}</span><span class="s2">[</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">-</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_rank</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_size</span><span class="si">}</span><span class="s2">] %(asctime)s %(levelname)s</span><span class="si">{</span><span class="n">RESET</span><span class="si">}</span><span class="s2"> %(message)s&quot;</span><span class="p">,</span>
-            <span class="n">datefmt</span><span class="o">=</span><span class="s2">&quot;%Y-%m-</span><span class="si">%d</span><span class="s2"> %H:%M:%S&quot;</span><span class="p">,</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">BLUE</span><span class="si">}</span><span class="s2">[</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">-</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_rank</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_size</span><span class="si">}</span><span class="s2">] %(asctime)s %(levelname)s</span><span class="si">{</span><span class="n">RESET</span><span class="si">}</span><span class="s2"> %(message)s"</span><span class="p">,</span>
+            <span class="n">datefmt</span><span class="o">=</span><span class="s2">"%Y-%m-</span><span class="si">%d</span><span class="s2"> %H:%M:%S"</span><span class="p">,</span>
         <span class="p">)</span>
         <span class="n">stdout_handler</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">StreamHandler</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">stdout</span><span class="p">)</span>
         <span class="n">stdout_handler</span><span class="o">.</span><span class="n">setLevel</span><span class="p">(</span><span class="n">logging</span><span class="o">.</span><span class="n">INFO</span><span class="p">)</span>
@@ -809,7 +809,7 @@ document.write(`
         <span class="n">mesh_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="o">**</span><span class="n">kwargs</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Type</span><span class="p">[</span><span class="n">T</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Returns a version of ForgeActor with configured resource attributes.</span>
 
 <span class="sd">        This method allows you to pre-configure an actor class before spawning it with</span>
@@ -845,15 +845,15 @@ document.write(`
 
 <span class="sd">             actor = await MyForgeActor.as_actor(...)</span>
 <span class="sd">             await MyForgeActor.shutdown(actor)</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="n">attrs</span> <span class="o">=</span> <span class="p">{</span>
-            <span class="s2">&quot;procs&quot;</span><span class="p">:</span> <span class="n">procs</span><span class="p">,</span>
-            <span class="s2">&quot;hosts&quot;</span><span class="p">:</span> <span class="n">hosts</span><span class="p">,</span>
-            <span class="s2">&quot;with_gpus&quot;</span><span class="p">:</span> <span class="n">with_gpus</span><span class="p">,</span>
-            <span class="s2">&quot;num_replicas&quot;</span><span class="p">:</span> <span class="n">num_replicas</span><span class="p">,</span>
-            <span class="s2">&quot;mesh_name&quot;</span><span class="p">:</span> <span class="n">mesh_name</span><span class="p">,</span>
-            <span class="s2">&quot;_extra_config&quot;</span><span class="p">:</span> <span class="n">kwargs</span><span class="p">,</span>
+            <span class="s2">"procs"</span><span class="p">:</span> <span class="n">procs</span><span class="p">,</span>
+            <span class="s2">"hosts"</span><span class="p">:</span> <span class="n">hosts</span><span class="p">,</span>
+            <span class="s2">"with_gpus"</span><span class="p">:</span> <span class="n">with_gpus</span><span class="p">,</span>
+            <span class="s2">"num_replicas"</span><span class="p">:</span> <span class="n">num_replicas</span><span class="p">,</span>
+            <span class="s2">"mesh_name"</span><span class="p">:</span> <span class="n">mesh_name</span><span class="p">,</span>
+            <span class="s2">"_extra_config"</span><span class="p">:</span> <span class="n">kwargs</span><span class="p">,</span>
         <span class="p">}</span>
 
         <span class="k">return</span> <span class="nb">type</span><span class="p">(</span><span class="bp">cls</span><span class="o">.</span><span class="vm">__name__</span><span class="p">,</span> <span class="p">(</span><span class="bp">cls</span><span class="p">,),</span> <span class="n">attrs</span><span class="p">)</span></div>
@@ -862,29 +862,29 @@ document.write(`
     <span class="nd">@classmethod</span>
     <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">as_service</span><span class="p">(</span>
         <span class="bp">cls</span><span class="p">:</span> <span class="n">Type</span><span class="p">[</span><span class="n">T</span><span class="p">],</span> <span class="o">*</span><span class="n">actor_args</span><span class="p">,</span> <span class="o">**</span><span class="n">actor_kwargs</span>
-    <span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">&quot;ServiceInterface&quot;</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">"ServiceInterface"</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Spawns this actor as a Service using the configuration stored in `.options()`,</span>
 <span class="sd">        or defaults if `.options()` was not called.</span>
 
 <span class="sd">        The configuration values stored in the subclass returned by `.options()` (like</span>
 <span class="sd">        `procs` and `num_replicas`) are used to construct a ServiceConfig instance.</span>
 <span class="sd">        If no configuration was stored, defaults to a single replica with one process.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="c1"># Lazy import to avoid top-level dependency issues</span>
         <span class="kn">from</span><span class="w"> </span><span class="nn">forge.controller.service</span><span class="w"> </span><span class="kn">import</span> <span class="n">Service</span><span class="p">,</span> <span class="n">ServiceInterface</span>
 
         <span class="n">cfg_kwargs</span> <span class="o">=</span> <span class="p">{</span>
-            <span class="s2">&quot;procs&quot;</span><span class="p">:</span> <span class="bp">cls</span><span class="o">.</span><span class="n">procs</span><span class="p">,</span>
-            <span class="s2">&quot;hosts&quot;</span><span class="p">:</span> <span class="bp">cls</span><span class="o">.</span><span class="n">hosts</span><span class="p">,</span>
-            <span class="s2">&quot;with_gpus&quot;</span><span class="p">:</span> <span class="bp">cls</span><span class="o">.</span><span class="n">with_gpus</span><span class="p">,</span>
-            <span class="s2">&quot;num_replicas&quot;</span><span class="p">:</span> <span class="bp">cls</span><span class="o">.</span><span class="n">num_replicas</span><span class="p">,</span>
-            <span class="s2">&quot;mesh_name&quot;</span><span class="p">:</span> <span class="bp">cls</span><span class="o">.</span><span class="n">mesh_name</span><span class="p">,</span>
+            <span class="s2">"procs"</span><span class="p">:</span> <span class="bp">cls</span><span class="o">.</span><span class="n">procs</span><span class="p">,</span>
+            <span class="s2">"hosts"</span><span class="p">:</span> <span class="bp">cls</span><span class="o">.</span><span class="n">hosts</span><span class="p">,</span>
+            <span class="s2">"with_gpus"</span><span class="p">:</span> <span class="bp">cls</span><span class="o">.</span><span class="n">with_gpus</span><span class="p">,</span>
+            <span class="s2">"num_replicas"</span><span class="p">:</span> <span class="bp">cls</span><span class="o">.</span><span class="n">num_replicas</span><span class="p">,</span>
+            <span class="s2">"mesh_name"</span><span class="p">:</span> <span class="bp">cls</span><span class="o">.</span><span class="n">mesh_name</span><span class="p">,</span>
             <span class="o">**</span><span class="bp">cls</span><span class="o">.</span><span class="n">_extra_config</span><span class="p">,</span>  <span class="c1"># all extra fields</span>
         <span class="p">}</span>
         <span class="n">cfg</span> <span class="o">=</span> <span class="n">ServiceConfig</span><span class="p">(</span><span class="o">**</span><span class="n">cfg_kwargs</span><span class="p">)</span>
 
-        <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Spawning service </span><span class="si">{</span><span class="bp">cls</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Spawning service </span><span class="si">{</span><span class="bp">cls</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
         <span class="n">service</span> <span class="o">=</span> <span class="n">Service</span><span class="p">(</span><span class="n">cfg</span><span class="p">,</span> <span class="bp">cls</span><span class="p">,</span> <span class="n">actor_args</span><span class="p">,</span> <span class="n">actor_kwargs</span><span class="p">)</span>
         <span class="k">await</span> <span class="n">service</span><span class="o">.</span><span class="n">__initialize__</span><span class="p">()</span>
         <span class="n">service_interface</span> <span class="o">=</span> <span class="n">ServiceInterface</span><span class="p">(</span><span class="n">service</span><span class="p">,</span> <span class="bp">cls</span><span class="p">)</span>
@@ -894,7 +894,7 @@ document.write(`
 
     <span class="nd">@endpoint</span>
     <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">setup</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Sets up the actor.</span>
+<span class="w">        </span><span class="sd">"""Sets up the actor.</span>
 
 <span class="sd">        We assume a specific setup function for all actors. The</span>
 <span class="sd">        best practice for actor deployment is to:</span>
@@ -904,14 +904,14 @@ document.write(`
 <span class="sd">        This is to ensure that any failures during initialization</span>
 <span class="sd">        can be propagated back to the caller.</span>
 
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">pass</span>
 
 <div class="viewcode-block" id="ForgeActor.launch">
 <a class="viewcode-back" href="../../../api_actors.html#forge.controller.actor.ForgeActor.launch">[docs]</a>
     <span class="nd">@classmethod</span>
-    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">launch</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">&quot;ActorMesh&quot;</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Provisions and deploys a new actor.</span>
+    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">launch</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">"ActorMesh"</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Provisions and deploys a new actor.</span>
 
 <span class="sd">        This method is used by `Service` to provision a new replica.</span>
 
@@ -919,10 +919,10 @@ document.write(`
 <span class="sd">        may be composed of multiple actors spawned across multiple processes.</span>
 <span class="sd">        This allows you to specify how your actor gets launched together.</span>
 
-<span class="sd">        This implementation is basic, assuming that we&#39;re spawning</span>
+<span class="sd">        This implementation is basic, assuming that we're spawning</span>
 <span class="sd">        a homogeneous set of actors on a single proc mesh.</span>
 
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="c1"># Build process config</span>
         <span class="n">cfg</span> <span class="o">=</span> <span class="n">ProcessConfig</span><span class="p">(</span>
             <span class="n">procs</span><span class="o">=</span><span class="bp">cls</span><span class="o">.</span><span class="n">procs</span><span class="p">,</span>
@@ -933,7 +933,7 @@ document.write(`
 
         <span class="n">proc_mesh</span> <span class="o">=</span> <span class="k">await</span> <span class="n">get_proc_mesh</span><span class="p">(</span><span class="n">process_config</span><span class="o">=</span><span class="n">cfg</span><span class="p">)</span>
 
-        <span class="n">actor_name</span> <span class="o">=</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">&quot;name&quot;</span><span class="p">,</span> <span class="bp">cls</span><span class="o">.</span><span class="vm">__name__</span><span class="p">)</span>
+        <span class="n">actor_name</span> <span class="o">=</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"name"</span><span class="p">,</span> <span class="bp">cls</span><span class="o">.</span><span class="vm">__name__</span><span class="p">)</span>
         <span class="n">actor</span> <span class="o">=</span> <span class="n">proc_mesh</span><span class="o">.</span><span class="n">spawn</span><span class="p">(</span><span class="n">actor_name</span><span class="p">,</span> <span class="bp">cls</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
         <span class="n">actor</span><span class="o">.</span><span class="n">_proc_mesh</span> <span class="o">=</span> <span class="n">proc_mesh</span>
         <span class="k">await</span> <span class="n">actor</span><span class="o">.</span><span class="n">setup</span><span class="o">.</span><span class="n">call</span><span class="p">()</span>
@@ -944,14 +944,14 @@ document.write(`
 <a class="viewcode-back" href="../../../api_actors.html#forge.controller.actor.ForgeActor.as_actor">[docs]</a>
     <span class="nd">@classmethod</span>
     <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">as_actor</span><span class="p">(</span><span class="bp">cls</span><span class="p">:</span> <span class="n">Type</span><span class="p">[</span><span class="n">T</span><span class="p">],</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">actor_kwargs</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">T</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Spawns a single actor using the configuration stored in `.options()`, or defaults.</span>
 
 <span class="sd">        The configuration values stored in the subclass returned by `.options()` (like</span>
 <span class="sd">        `procs`) are used to construct a ProcessConfig instance.</span>
 <span class="sd">        If no configuration was stored, defaults to a single process with no GPU.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Spawning actor </span><span class="si">{</span><span class="bp">cls</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="sd">        """</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Spawning actor </span><span class="si">{</span><span class="bp">cls</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
         <span class="n">actor</span> <span class="o">=</span> <span class="k">await</span> <span class="bp">cls</span><span class="o">.</span><span class="n">launch</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">actor_kwargs</span><span class="p">)</span>
         <span class="c1"># Register this actor with the provisioner so it can cleanly shut this down</span>
         <span class="k">await</span> <span class="n">register_actor</span><span class="p">(</span><span class="n">actor</span><span class="p">)</span>
@@ -961,12 +961,12 @@ document.write(`
 <div class="viewcode-block" id="ForgeActor.shutdown">
 <a class="viewcode-back" href="../../../api_actors.html#forge.controller.actor.ForgeActor.shutdown">[docs]</a>
     <span class="nd">@classmethod</span>
-    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">shutdown</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">actor</span><span class="p">:</span> <span class="s2">&quot;ForgeActor&quot;</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Shuts down an actor.</span>
+    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">shutdown</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">actor</span><span class="p">:</span> <span class="s2">"ForgeActor"</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Shuts down an actor.</span>
 <span class="sd">        This method is used by `Service` to teardown a replica.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">if</span> <span class="n">actor</span><span class="o">.</span><span class="n">_proc_mesh</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">AssertionError</span><span class="p">(</span><span class="s2">&quot;Called shutdown on a replica with no proc_mesh.&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">AssertionError</span><span class="p">(</span><span class="s2">"Called shutdown on a replica with no proc_mesh."</span><span class="p">)</span>
         <span class="k">await</span> <span class="n">stop_proc_mesh</span><span class="p">(</span><span class="n">actor</span><span class="o">.</span><span class="n">_proc_mesh</span><span class="p">)</span></div>
 </div>
 

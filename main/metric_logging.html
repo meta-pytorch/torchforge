@@ -734,14 +734,14 @@ document.write(`
 
 <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
     <span class="c1"># Setup logger</span>
-    <span class="n">mlogger</span> <span class="o">=</span> <span class="k">await</span> <span class="n">get_or_create_metric_logger</span><span class="p">(</span><span class="n">process_name</span><span class="o">=</span><span class="s2">&quot;Controller&quot;</span><span class="p">)</span>
-    <span class="k">await</span> <span class="n">mlogger</span><span class="o">.</span><span class="n">init_backends</span><span class="o">.</span><span class="n">call_one</span><span class="p">({</span><span class="s2">&quot;console&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;logging_mode&quot;</span><span class="p">:</span> <span class="s2">&quot;global_reduce&quot;</span><span class="p">}})</span>
+    <span class="n">mlogger</span> <span class="o">=</span> <span class="k">await</span> <span class="n">get_or_create_metric_logger</span><span class="p">(</span><span class="n">process_name</span><span class="o">=</span><span class="s2">"Controller"</span><span class="p">)</span>
+    <span class="k">await</span> <span class="n">mlogger</span><span class="o">.</span><span class="n">init_backends</span><span class="o">.</span><span class="n">call_one</span><span class="p">({</span><span class="s2">"console"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"logging_mode"</span><span class="p">:</span> <span class="s2">"global_reduce"</span><span class="p">}})</span>
 
     <span class="c1"># Have this in any process</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">my_fn</span><span class="p">(</span><span class="n">number</span><span class="p">):</span>
-        <span class="n">record_metric</span><span class="p">(</span><span class="s2">&quot;my_sum_metric&quot;</span><span class="p">,</span> <span class="n">number</span><span class="p">,</span> <span class="n">Reduce</span><span class="o">.</span><span class="n">SUM</span><span class="p">)</span>   <span class="c1"># sum(1,2,3)</span>
-        <span class="n">record_metric</span><span class="p">(</span><span class="s2">&quot;my_max_metric&quot;</span><span class="p">,</span> <span class="n">number</span><span class="p">,</span> <span class="n">Reduce</span><span class="o">.</span><span class="n">MAX</span><span class="p">)</span>   <span class="c1"># max(1,2,3)</span>
-        <span class="n">record_metric</span><span class="p">(</span><span class="s2">&quot;my_mean_metric&quot;</span><span class="p">,</span> <span class="n">number</span><span class="p">,</span> <span class="n">Reduce</span><span class="o">.</span><span class="n">MEAN</span><span class="p">)</span> <span class="c1"># mean(1,2,3)</span>
+        <span class="n">record_metric</span><span class="p">(</span><span class="s2">"my_sum_metric"</span><span class="p">,</span> <span class="n">number</span><span class="p">,</span> <span class="n">Reduce</span><span class="o">.</span><span class="n">SUM</span><span class="p">)</span>   <span class="c1"># sum(1,2,3)</span>
+        <span class="n">record_metric</span><span class="p">(</span><span class="s2">"my_max_metric"</span><span class="p">,</span> <span class="n">number</span><span class="p">,</span> <span class="n">Reduce</span><span class="o">.</span><span class="n">MAX</span><span class="p">)</span>   <span class="c1"># max(1,2,3)</span>
+        <span class="n">record_metric</span><span class="p">(</span><span class="s2">"my_mean_metric"</span><span class="p">,</span> <span class="n">number</span><span class="p">,</span> <span class="n">Reduce</span><span class="o">.</span><span class="n">MEAN</span><span class="p">)</span> <span class="c1"># mean(1,2,3)</span>
 
     <span class="c1"># Accumulate metrics</span>
     <span class="k">for</span> <span class="n">number</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">):</span> <span class="c1"># 1, 2, 3</span>
@@ -753,7 +753,7 @@ document.write(`
     <span class="c1"># Shutdown when done</span>
     <span class="k">await</span> <span class="n">mlogger</span><span class="o">.</span><span class="n">shutdown</span><span class="o">.</span><span class="n">call_one</span><span class="p">()</span>
 
-<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">&quot;__main__&quot;</span><span class="p">:</span>
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
     <span class="n">asyncio</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">main</span><span class="p">())</span>
 </pre></div>
 </div>
@@ -774,13 +774,13 @@ my_mean_metric:<span class="w"> </span><span class="m">2</span>.0
 <span class="c1"># ... Initialize logger (as shown in previous example)</span>
 
 <span class="k">def</span><span class="w"> </span><span class="nf">my_fn</span><span class="p">():</span>
-    <span class="n">a</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="mi">1000</span><span class="p">,</span> <span class="mi">1000</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="s2">&quot;cuda&quot;</span><span class="p">)</span>
+    <span class="n">a</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="mi">1000</span><span class="p">,</span> <span class="mi">1000</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="s2">"cuda"</span><span class="p">)</span>
 
-    <span class="n">t</span> <span class="o">=</span> <span class="n">Tracer</span><span class="p">(</span><span class="n">prefix</span><span class="o">=</span><span class="s2">&quot;my_cuda_loop&quot;</span><span class="p">,</span> <span class="n">track_memory</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">timer</span><span class="o">=</span><span class="s2">&quot;gpu&quot;</span><span class="p">)</span>
+    <span class="n">t</span> <span class="o">=</span> <span class="n">Tracer</span><span class="p">(</span><span class="n">prefix</span><span class="o">=</span><span class="s2">"my_cuda_loop"</span><span class="p">,</span> <span class="n">track_memory</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">timer</span><span class="o">=</span><span class="s2">"gpu"</span><span class="p">)</span>
     <span class="n">t</span><span class="o">.</span><span class="n">start</span><span class="p">()</span>
     <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">):</span>
         <span class="n">torch</span><span class="o">.</span><span class="n">mm</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">a</span><span class="p">)</span>
-        <span class="n">t</span><span class="o">.</span><span class="n">step</span><span class="p">(</span><span class="s2">&quot;my_metric_mm&quot;</span><span class="p">)</span>
+        <span class="n">t</span><span class="o">.</span><span class="n">step</span><span class="p">(</span><span class="s2">"my_metric_mm"</span><span class="p">)</span>
     <span class="n">t</span><span class="o">.</span><span class="n">stop</span><span class="p">()</span>
 
 <span class="c1"># Accumulate metrics</span>
@@ -803,13 +803,13 @@ my_cuda_loop/total_duration_max_s:<span class="w">            </span><span class
 <p>For convenience, you can also use <code class="docutils literal notranslate"><span class="pre">Tracer</span></code> as a context manager or decorator:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">forge.observability.perf_tracker</span><span class="w"> </span><span class="kn">import</span> <span class="n">trace</span>
 
-<span class="k">with</span> <span class="n">trace</span><span class="p">(</span><span class="n">prefix</span><span class="o">=</span><span class="s2">&quot;train_step&quot;</span><span class="p">,</span> <span class="n">track_memory</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">timer</span><span class="o">=</span><span class="s2">&quot;gpu&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">t</span><span class="p">:</span>
-    <span class="n">t</span><span class="o">.</span><span class="n">step</span><span class="p">(</span><span class="s2">&quot;fwd&quot;</span><span class="p">)</span>
+<span class="k">with</span> <span class="n">trace</span><span class="p">(</span><span class="n">prefix</span><span class="o">=</span><span class="s2">"train_step"</span><span class="p">,</span> <span class="n">track_memory</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">timer</span><span class="o">=</span><span class="s2">"gpu"</span><span class="p">)</span> <span class="k">as</span> <span class="n">t</span><span class="p">:</span>
+    <span class="n">t</span><span class="o">.</span><span class="n">step</span><span class="p">(</span><span class="s2">"fwd"</span><span class="p">)</span>
     <span class="n">loss</span> <span class="o">=</span> <span class="n">model</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
-    <span class="n">t</span><span class="o">.</span><span class="n">step</span><span class="p">(</span><span class="s2">&quot;bwd&quot;</span><span class="p">)</span>
+    <span class="n">t</span><span class="o">.</span><span class="n">step</span><span class="p">(</span><span class="s2">"bwd"</span><span class="p">)</span>
     <span class="n">loss</span><span class="o">.</span><span class="n">backward</span><span class="p">()</span>
 
-<span class="nd">@trace</span><span class="p">(</span><span class="n">prefix</span><span class="o">=</span><span class="s2">&quot;my_reward_fn&quot;</span><span class="p">,</span> <span class="n">track_memory</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">timer</span><span class="o">=</span><span class="s2">&quot;cpu&quot;</span><span class="p">)</span>
+<span class="nd">@trace</span><span class="p">(</span><span class="n">prefix</span><span class="o">=</span><span class="s2">"my_reward_fn"</span><span class="p">,</span> <span class="n">track_memory</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">timer</span><span class="o">=</span><span class="s2">"cpu"</span><span class="p">)</span>
 <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">reward_fn</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>  <span class="c1"># Supports both sync/async functions</span>
     <span class="k">return</span> <span class="mf">1.0</span> <span class="k">if</span> <span class="n">x</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="mf">0.0</span>
 </pre></div>
@@ -836,17 +836,17 @@ my_cuda_loop/total_duration_max_s:<span class="w">            </span><span class
     <span class="nd">@endpoint</span>
     <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">my_fn</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="n">rank</span> <span class="o">=</span> <span class="n">current_rank</span><span class="p">()</span><span class="o">.</span><span class="n">rank</span> <span class="c1"># 0 or 1 per replica</span>
-        <span class="n">record_metric</span><span class="p">(</span><span class="s2">&quot;my_sum_rank_metric&quot;</span><span class="p">,</span> <span class="n">rank</span><span class="p">,</span> <span class="n">Reduce</span><span class="o">.</span><span class="n">SUM</span><span class="p">)</span> <span class="c1"># &lt;--- your metric</span>
+        <span class="n">record_metric</span><span class="p">(</span><span class="s2">"my_sum_rank_metric"</span><span class="p">,</span> <span class="n">rank</span><span class="p">,</span> <span class="n">Reduce</span><span class="o">.</span><span class="n">SUM</span><span class="p">)</span> <span class="c1"># &lt;--- your metric</span>
 
 <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
     <span class="c1"># Setup logger</span>
-    <span class="n">mlogger</span> <span class="o">=</span> <span class="k">await</span> <span class="n">get_or_create_metric_logger</span><span class="p">(</span><span class="n">process_name</span><span class="o">=</span><span class="s2">&quot;Controller&quot;</span><span class="p">)</span>
+    <span class="n">mlogger</span> <span class="o">=</span> <span class="k">await</span> <span class="n">get_or_create_metric_logger</span><span class="p">(</span><span class="n">process_name</span><span class="o">=</span><span class="s2">"Controller"</span><span class="p">)</span>
     <span class="k">await</span> <span class="n">mlogger</span><span class="o">.</span><span class="n">init_backends</span><span class="o">.</span><span class="n">call_one</span><span class="p">(</span>
-        <span class="p">{</span><span class="s2">&quot;console&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;logging_mode&quot;</span><span class="p">:</span> <span class="s2">&quot;global_reduce&quot;</span><span class="p">}}</span> <span class="c1">#  &lt;--- Define logging_mode here</span>
+        <span class="p">{</span><span class="s2">"console"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"logging_mode"</span><span class="p">:</span> <span class="s2">"global_reduce"</span><span class="p">}}</span> <span class="c1">#  &lt;--- Define logging_mode here</span>
     <span class="p">)</span>
 
     <span class="c1"># Setup actor</span>
-    <span class="n">service_config</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;procs&quot;</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="s2">&quot;num_replicas&quot;</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="s2">&quot;with_gpus&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">}</span>
+    <span class="n">service_config</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"procs"</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="s2">"num_replicas"</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="s2">"with_gpus"</span><span class="p">:</span> <span class="kc">False</span><span class="p">}</span>
     <span class="n">my_actor</span> <span class="o">=</span> <span class="k">await</span> <span class="n">MyActor</span><span class="o">.</span><span class="n">options</span><span class="p">(</span><span class="o">**</span><span class="n">service_config</span><span class="p">)</span><span class="o">.</span><span class="n">as_service</span><span class="p">()</span>
 
     <span class="c1"># Accumulate metrics</span>
@@ -856,7 +856,7 @@ my_cuda_loop/total_duration_max_s:<span class="w">            </span><span class
     <span class="c1"># Flush</span>
     <span class="k">await</span> <span class="n">mlogger</span><span class="o">.</span><span class="n">flush</span><span class="o">.</span><span class="n">call_one</span><span class="p">(</span><span class="n">global_step</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>  <span class="c1"># Flush and reset</span>
 
-<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">&quot;__main__&quot;</span><span class="p">:</span>
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
     <span class="n">asyncio</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">main</span><span class="p">())</span>
 </pre></div>
 </div>
@@ -899,10 +899,10 @@ my_sum_rank_metric:<span class="w"> </span><span class="m">2</span>.0<span class
 <section id="using-multiple-backends">
 <h2>3. Using Multiple Backends<a class="headerlink" href="#using-multiple-backends" title="Link to this heading">#</a></h2>
 <p>For example, you can do <code class="docutils literal notranslate"><span class="pre">global_reduce</span></code> with Weights &amp; Biases while using <code class="docutils literal notranslate"><span class="pre">per_rank_no_reduce</span></code> for debugging logs on the console.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">mlogger</span> <span class="o">=</span> <span class="k">await</span> <span class="n">get_or_create_metric_logger</span><span class="p">(</span><span class="n">process_name</span><span class="o">=</span><span class="s2">&quot;Controller&quot;</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">mlogger</span> <span class="o">=</span> <span class="k">await</span> <span class="n">get_or_create_metric_logger</span><span class="p">(</span><span class="n">process_name</span><span class="o">=</span><span class="s2">"Controller"</span><span class="p">)</span>
 <span class="k">await</span> <span class="n">mlogger</span><span class="o">.</span><span class="n">init_backends</span><span class="o">.</span><span class="n">call_one</span><span class="p">({</span>
-    <span class="s2">&quot;console&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;logging_mode&quot;</span><span class="p">:</span> <span class="s2">&quot;per_rank_no_reduce&quot;</span><span class="p">},</span>
-    <span class="s2">&quot;wandb&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;logging_mode&quot;</span><span class="p">:</span> <span class="s2">&quot;global_reduce&quot;</span><span class="p">}</span>
+    <span class="s2">"console"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"logging_mode"</span><span class="p">:</span> <span class="s2">"per_rank_no_reduce"</span><span class="p">},</span>
+    <span class="s2">"wandb"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"logging_mode"</span><span class="p">:</span> <span class="s2">"global_reduce"</span><span class="p">}</span>
 <span class="p">})</span>
 </pre></div>
 </div>
@@ -922,7 +922,7 @@ my_sum_rank_metric:<span class="w"> </span><span class="m">2</span>.0<span class
         <span class="nb">print</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">process_name</span><span class="p">,</span> <span class="n">metrics</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">log_stream</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">metric</span><span class="p">:</span> <span class="n">Metric</span><span class="p">,</span> <span class="n">global_step</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="c1"># Called on `record_metric` if &quot;logging_mode&quot;: &quot;per_rank_no_reduce&quot;</span>
+        <span class="c1"># Called on `record_metric` if "logging_mode": "per_rank_no_reduce"</span>
         <span class="nb">print</span><span class="p">(</span><span class="n">metric</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -941,7 +941,7 @@ my_sum_rank_metric:<span class="w"> </span><span class="m">2</span>.0<span class
 
     <span class="k">def</span><span class="w"> </span><span class="nf">append</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="c1"># Called after record_metric(key, value, reduce.TYPE)</span>
-        <span class="n">v</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">value</span><span class="o">.</span><span class="n">item</span><span class="p">()</span> <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="s2">&quot;item&quot;</span><span class="p">)</span> <span class="k">else</span> <span class="n">value</span><span class="p">)</span>
+        <span class="n">v</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">value</span><span class="o">.</span><span class="n">item</span><span class="p">()</span> <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="s2">"item"</span><span class="p">)</span> <span class="k">else</span> <span class="n">value</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">sum</span> <span class="o">+=</span> <span class="n">v</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">count</span> <span class="o">+=</span> <span class="mi">1</span>
 
@@ -949,13 +949,13 @@ my_sum_rank_metric:<span class="w"> </span><span class="m">2</span>.0<span class
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">sum</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">count</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">count</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="mf">0.0</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">get_state</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
-        <span class="k">return</span> <span class="p">{</span><span class="s2">&quot;reduction_type&quot;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">reduction_type</span><span class="o">.</span><span class="n">value</span><span class="p">,</span> <span class="s2">&quot;sum&quot;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">sum</span><span class="p">,</span> <span class="s2">&quot;count&quot;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">count</span><span class="p">}</span>
+        <span class="k">return</span> <span class="p">{</span><span class="s2">"reduction_type"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">reduction_type</span><span class="o">.</span><span class="n">value</span><span class="p">,</span> <span class="s2">"sum"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">sum</span><span class="p">,</span> <span class="s2">"count"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">count</span><span class="p">}</span>
 
     <span class="nd">@classmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_reduced_value_from_states</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">states</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]])</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
         <span class="c1"># Useful for global reduce; called before flush</span>
-        <span class="n">total_sum</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">s</span><span class="p">[</span><span class="s2">&quot;sum&quot;</span><span class="p">]</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">states</span><span class="p">)</span>
-        <span class="n">total_count</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">s</span><span class="p">[</span><span class="s2">&quot;count&quot;</span><span class="p">]</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">states</span><span class="p">)</span>
+        <span class="n">total_sum</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">s</span><span class="p">[</span><span class="s2">"sum"</span><span class="p">]</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">states</span><span class="p">)</span>
+        <span class="n">total_count</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">s</span><span class="p">[</span><span class="s2">"count"</span><span class="p">]</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">states</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">total_sum</span> <span class="o">/</span> <span class="n">total_count</span> <span class="k">if</span> <span class="n">total_count</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="mf">0.0</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">reset</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
