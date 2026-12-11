@@ -7,7 +7,6 @@
 # Usage: python -m apps.grpo.main --config apps/grpo/qwen3_1_7b.yaml
 
 import asyncio
-import traceback
 import uuid
 
 import torch
@@ -15,6 +14,7 @@ import torchstore as ts
 import yaml
 from apps.grpo.data import DatasetActor
 from apps.grpo.grading import MathReward, ThinkingReward
+from apps.grpo.task_supervision import supervise_training_tasks
 from forge.actors.generator import Generator
 from forge.actors.reference_model import ReferenceModel
 from forge.actors.replay_buffer import ReplayBuffer
@@ -357,46 +357,9 @@ async def main(cfg: DictConfig):
     ]
     training_task = asyncio.create_task(continuous_training())
 
-    # Surface background task failures and trigger shutdown (fail-fast)
-    def on_task_done(task: asyncio.Task, name: str):
-        if task.cancelled():
-            return
-        exc = task.exception()
-        if exc:
-            print(f"ERROR: {name} failed: {type(exc).__name__}: {exc}")
-            traceback.print_exception(type(exc), exc, exc.__traceback__)
-            shutdown_event.set()
-
-    for i, task in enumerate(rollout_tasks):
-        task.add_done_callback(lambda t, i=i: on_task_done(t, f"rollout_task_{i}"))
-    training_task.add_done_callback(lambda t: on_task_done(t, "training_task"))
-
-    try:
-        await training_task
-    except KeyboardInterrupt:
-        print("Training interrupted by user")
-    except Exception as e:
-        print(f"ERROR: Training task failed: {type(e).__name__}: {e}")
-        traceback.print_exc()
-    finally:
-        print("Shutting down... (this may take a few seconds)")
-        shutdown_event.set()
-
-        try:
-            # Give rollouts up to 5s to finish naturally
-            await asyncio.wait_for(
-                asyncio.gather(*rollout_tasks, return_exceptions=True),
-                timeout=5,
-            )
-        except asyncio.TimeoutError:
-            print("Timeout waiting for rollouts; forcing cancellation...")
-            for t in rollout_tasks:
-                t.cancel()
-            await asyncio.gather(*rollout_tasks, return_exceptions=True)
-
-        training_task.cancel()
-
-        await shutdown()
+    await supervise_training_tasks(
+        training_task, rollout_tasks, shutdown_event, shutdown
+    )
 
 
 if __name__ == "__main__":
