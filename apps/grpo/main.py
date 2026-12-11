@@ -15,6 +15,7 @@ import torchstore as ts
 import yaml
 from apps.grpo.data import DatasetActor
 from apps.grpo.grading import MathReward, ThinkingReward
+from apps.grpo.rollout_lifecycle import sample_training_batch
 from forge.actors.generator import Generator
 from forge.actors.reference_model import ReferenceModel
 from forge.actors.replay_buffer import ReplayBuffer
@@ -316,9 +317,13 @@ async def main(cfg: DictConfig):
                 t.start()
                 restart_tracer = False
 
-            batch = await replay_buffer.sample.call_one(
-                curr_policy_version=training_step
+            batch, exhausted = await sample_training_batch(
+                replay_buffer.sample.call_one, training_step, rollout_tasks
             )
+            if exhausted:
+                t.stop()
+                print("Rollout producers exhausted; no eligible training batches remain.")
+                return
             if batch is None:
                 await asyncio.sleep(0.1)
             else:
